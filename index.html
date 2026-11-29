@@ -584,62 +584,6 @@
             letter-spacing: 1px;
         }
 
-        .linkedin-btn {
-            display: inline-block;
-            padding: 8px 15px;
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .linkedin-btn:hover {
-            background: var(--primary);
-            color: var(--bg-dark);
-        }
-
-        /* Demo Section */
-        #demo {
-            text-align: center;
-            min-height: 60vh;
-        }
-
-        .video-placeholder {
-            width: 100%;
-            max-width: 900px;
-            height: 450px;
-            margin: 0 auto;
-            background: #050a08;
-            border: 1px solid var(--primary);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: var(--primary);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 30px rgba(0, 255, 157, 0.1);
-        }
-
-        .video-placeholder::before {
-            content: 'VIDEO_FEED_OFFLINE';
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-family: var(--font-hacker);
-            font-size: 1rem;
-            color: var(--text-muted);
-            animation: blink 2s infinite;
-        }
-
-        .video-placeholder i {
-            font-size: 5rem;
-            margin-bottom: 20px;
-            animation: float 3s ease-in-out infinite;
-        }
-
         /* Footer */
         footer {
             text-align: center;
@@ -789,7 +733,6 @@
                 <li><a href="#features">Features</a></li>
                 <li><a href="#workflow">Workflow</a></li>
                 <li><a href="#team">Team</a></li>
-                <li><a href="#demo">Demo</a></li>
             </ul>
         </nav>
     </header>
@@ -995,38 +938,22 @@
                 <div class="team-icon"><i class="fa-solid fa-user-secret"></i></div>
                 <h3>Shadi Mulla</h3>
                 <p class="role">Cybersecurity Specialist</p>
-                <a href="#" class="linkedin-btn" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
             </div>
             <!-- Team Member 2 -->
             <div class="team-card reveal">
                 <div class="team-icon"><i class="fa-solid fa-user-shield"></i></div>
                 <h3>Shuaeb Sefi</h3>
                 <p class="role">Security Engineer</p>
-                <a href="#" class="linkedin-btn" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
             </div>
             <!-- Team Member 3 -->
             <div class="team-card reveal">
                 <div class="team-icon"><i class="fa-solid fa-user-astronaut"></i></div>
                 <h3>Abdulrahman Soliman</h3>
                 <p class="role">Software Developer</p>
-                <a href="#" class="linkedin-btn" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
             </div>
         </div>
     </section>
 
-    <!-- Demo Section -->
-    <section id="demo">
-        <h2 class="section-title reveal">Demo of <span>SharpEye</span></h2>
-        <div class="section-divider reveal"></div>
-        <p class="section-subtitle reveal">See SharpEye in action with our demonstration showcasing key features and capabilities.</p>
-        
-        <a href="#" class="btn btn-primary reveal" style="margin-bottom: 40px; display: inline-block;">[ EXECUTE_DEMO_VIDEO ]</a>
-        
-        <div class="video-placeholder reveal">
-            <i class="fa-solid fa-desktop"></i>
-            <p>AWAITING_DATA_FEED</p>
-        </div>
-    </section>
 
     <!-- Footer -->
     <footer>
