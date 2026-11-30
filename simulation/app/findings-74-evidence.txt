@@ -1,0 +1,9 @@
+$ mailaccess_run info@northwind-sim.example
+{
+ "query": "info@northwind-sim.example",
+ "count": 1,
+ "emails": [
+  "l.haddad@northwind-sim.example"
+ ]
+}
+--- exit 0 ---

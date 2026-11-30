@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="11">
+<meta name="sim-key" content="/cells/3">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · cell #3</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.5.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.9.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.5.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.5.html" data-sim-href="/exports">Exports</a>
+    
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    op.sim · Operator
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Layla Haddad (SIM) <span class="muted">(Northwind Freight Co. (SIM))</span></h2>
+  <p class="muted">
+    Cell #3 · engagement
+    <a href="engagements-3.9.html" data-sim-href="/engagements/3">Operation Lantern (SIM)</a>
+    · owner operator #1 · added 2026-11-30T14:32:39Z
+  </p>
+  <p>
+    Latest RES:
+    
+      S <strong>4.002</strong> ·
+      C <strong>0.38</strong>
+      (2026-11-30T14:32:49Z) ·
+      <a href="cells-3-res-history.9.html" data-sim-href="/cells/3/res-history">history &amp; factors</a>
+    
+  </p>
+  
+  <form method="post" action="/cells/3/osint/quick"
+        style="margin:10px 0">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+    <button type="submit">Launch OSint — cell profile</button>
+    <label class="check" style="display:inline-flex; margin-left:10px">
+      <input type="checkbox" name="quick"> quick run — skip full/slow/deep
+      tiers and site-bots (default: full)</label>
+    <span class="muted" style="display:inline-block; margin-left:8px">
+      one click: this cell's profile seeds run under the scope envelope with
+      the LLM analysis pass — the click acknowledges the NFR7 scope ·
+      manual control stays in the
+      <a href="cells-3-osint.8.html" data-sim-href="/cells/3/osint">FR12 terminal</a></span>
+  </form>
+  
+</div>
+
+<div class="panel">
+  <h2>OSINT surface <span class="muted">(collected records)</span></h2>
+  <p class="muted">Live passive collection: the
+    <a href="cells-3-osint.8.html" data-sim-href="/cells/3/osint">FR12 terminal</a>
+    launches <code>agent.py</code> for this cell (NFR7-gated), streams the run
+    and emits finished runs with the in-platform button — the graded,
+    grouped report lives on the
+    <a href="cells-3-findings.9.html" data-sim-href="/cells/3/findings">findings page</a>.</p>
+  
+  <p><a class="btn" href="cells-3-findings.9.html" data-sim-href="/cells/3/findings">open the
+    findings report (23 newest records, grouped · graded ·
+    marked)</a></p>
+  <table>
+    <tr><th>#</th><th>Value</th><th>Type</th><th>Source</th><th>Collected</th></tr>
+    
+    <tr>
+      <td><a href="findings-105.9.html" data-sim-href="/findings/105">105</a></td>
+      <td>interests: IT service management</td>
+      <td>relationship</td><td>pisearch</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+    <tr>
+      <td><a href="findings-104.9.html" data-sim-href="/findings/104">104</a></td>
+      <td>interests: cycling</td>
+      <td>relationship</td><td>pisearch</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+    <tr>
+      <td><a href="findings-103.9.html" data-sim-href="/findings/103">103</a></td>
+      <td>posts: Conference week — northwind logistics stand</td>
+      <td>relationship</td><td>pisearch</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+    <tr>
+      <td><a href="findings-102.9.html" data-sim-href="/findings/102">102</a></td>
+      <td>posts: Proud to support our northwind service desk team this quarter</td>
+      <td>relationship</td><td>pisearch</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+    <tr>
+      <td><a href="findings-101.9.html" data-sim-href="/findings/101">101</a></td>
+      <td>nicknames: layla.h</td>
+      <td>relationship</td><td>maigret_run</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+    <tr>
+      <td><a href="findings-100.9.html" data-sim-href="/findings/100">100</a></td>
+      <td>nicknames: lhaddad</td>
+      <td>relationship</td><td>maigret_run</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+    <tr>
+      <td><a href="findings-99.9.html" data-sim-href="/findings/99">99</a></td>
+      <td>social_accounts: code-host: present</td>
+      <td>social_post</td><td>maigret_run</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+    <tr>
+      <td><a href="findings-98.9.html" data-sim-href="/findings/98">98</a></td>
+      <td>social_accounts: forum-x: present</td>
+      <td>social_post</td><td>maigret_run</td>
+      <td>2026-11-30T14:32:48Z</td>
+    </tr>
+    
+  </table>
+  <p class="muted">newest 8 of 23
+    shown — the findings report has all of them.</p>
+  
+</div>
+
+<div class="panel">
+  <h2>PreTexter sessions</h2>
+  
+  <table>
+    <tr><th>#</th><th>Title</th><th>Language</th><th>Operator</th><th>Updated</th><th></th></tr>
+    
+    <tr>
+      <td>4</td><td>Honey Trap · email (en)</td><td>en</td>
+      <td>#2</td><td>2026-11-30T14:32:52Z</td>
+      <td><a class="btn secondary"
+            href="pretexter-session-4.11.html" data-sim-href="/pretexter/session/4">open</a></td>
+    </tr>
+    
+    <tr>
+      <td>5</td><td>Emotional Manipulation · email (en)</td><td>en</td>
+      <td>#2</td><td>2026-11-30T14:32:52Z</td>
+      <td><a class="btn secondary"
+            href="pretexter-session-5.11.html" data-sim-href="/pretexter/session/5">open</a></td>
+    </tr>
+    
+    <tr>
+      <td>6</td><td>Quid Pro Quo · email (en)</td><td>en</td>
+      <td>#2</td><td>2026-11-30T14:32:52Z</td>
+      <td><a class="btn secondary"
+            href="pretexter-session-6.11.html" data-sim-href="/pretexter/session/6">open</a></td>
+    </tr>
+    
+    <tr>
+      <td>2</td><td>Impersonation · email (en)</td><td>en</td>
+      <td>#2</td><td>2026-11-30T14:32:51Z</td>
+      <td><a class="btn secondary"
+            href="pretexter-session-2.11.html" data-sim-href="/pretexter/session/2">open</a></td>
+    </tr>
+    
+    <tr>
+      <td>3</td><td>Baiting · email (en)</td><td>en</td>
+      <td>#2</td><td>2026-11-30T14:32:51Z</td>
+      <td><a class="btn secondary"
+            href="pretexter-session-3.11.html" data-sim-href="/pretexter/session/3">open</a></td>
+    </tr>
+    
+  </table>
+  
+</div>
+
+<div class="panel">
+  <h2>Drafts &amp; pretexts</h2>
+  
+  <table>
+    <tr><th>#</th><th>Vector</th><th>Lang</th><th>Status</th>
+        <th>Suspicion</th><th>Subject</th></tr>
+    
+    <tr>
+      <td>12</td><td>Quid Pro Quo</td><td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Quid Pro Quo — subject withheld in the digital twin</td>
+    </tr>
+    
+    <tr>
+      <td>11</td><td>Emotional Manipulation</td><td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Emotional Manipulation — subject withheld in the digital twin</td>
+    </tr>
+    
+    <tr>
+      <td>10</td><td>Honey Trap</td><td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Honey Trap — subject withheld in the digital twin</td>
+    </tr>
+    
+    <tr>
+      <td>9</td><td>Baiting</td><td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Baiting — subject withheld in the digital twin</td>
+    </tr>
+    
+    <tr>
+      <td>8</td><td>Impersonation</td><td>en</td>
+      <td>draft</td>
+      <td>
+          20/100 (low)
+          </td>
+      <td>[DEMO] Impersonation — subject withheld in the digital twin</td>
+    </tr>
+    
+  </table>
+  
+</div>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <input type="hidden" name="path" value="/cells/3">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

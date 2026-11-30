@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="7">
+<meta name="sim-key" content="/findings/57">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · finding #57</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.5.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.5.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.5.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.5.html" data-sim-href="/exports">Exports</a>
+    
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    op.sim · Operator
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Finding #57 — url
+    
+    <span class="chip chip-b">
+      B</span>
+  </h2>
+  <p class="muted">
+    Parent: organization
+    <a href="engagements-3-findings.7.html" data-sim-href="/engagements/3/findings">
+      Northwind Freight Co. (SIM)</a>
+    · engagement
+    <a href="engagements-3.7.html" data-sim-href="/engagements/3">Operation Lantern (SIM)</a>
+    · collected 2026-11-30T14:32:43Z by <strong>urlscan_io</strong>
+  </p>
+  
+  <p><strong>Claim:</strong> tech_fingerprints: WordPress 6.x</p>
+  
+  
+  
+  <p><strong>Value:</strong> <code>https://careers.northwind-sim.example</code>
+    <span class="muted">(url)</span>
+  </p>
+  
+  <p class="muted">
+    Kind: <strong>enrichment</strong>
+    · Platform: <strong>urlscan_io</strong>
+    · Method: <strong>urlscan_io</strong>
+    · Captured: <strong>2026-11-30T14:32:43Z</strong>
+  </p>
+  
+  <p class="muted">Grade B —
+    single-source
+    (confidence 0.65);
+    verification: —;
+    independent signals: 1</p>
+  
+  
+  
+  
+  <p>Raw evidence:
+    <a class="btn secondary"
+       href="findings-57-evidence.txt" data-sim-href="/findings/57/evidence">view raw file</a>
+    
+    <code style="font-size:12px">/srv/sharpeye/data/box/runs/20261130T143243250Z_url/urlscan_io.out</code></p>
+  
+  
+  <p class="muted">Provenance: run <code>20261130T143243250Z_url</code>
+    · record <code>20261130T143243250Z_url-r2</code>
+    · emitted by <code>records.db_emit</code></p>
+  
+</div>
+
+
+
+<div class="panel">
+  <h3>Stored payload (parsed)</h3>
+  <pre class="codeblock">{
+  &#34;captured_at&#34;: &#34;2026-11-30T14:32:43Z&#34;,
+  &#34;claim&#34;: &#34;tech_fingerprints: WordPress 6.x&#34;,
+  &#34;demo&#34;: true,
+  &#34;emitted_by&#34;: &#34;records.db_emit&#34;,
+  &#34;entity&#34;: {
+    &#34;type&#34;: &#34;url&#34;,
+    &#34;value&#34;: &#34;https://careers.northwind-sim.example&#34;
+  },
+  &#34;fp_warnings&#34;: null,
+  &#34;grade&#34;: {
+    &#34;confidence&#34;: 0.65,
+    &#34;label&#34;: &#34;single-source&#34;,
+    &#34;tier&#34;: &#34;B&#34;
+  },
+  &#34;independent_signals&#34;: 1,
+  &#34;kind&#34;: &#34;enrichment&#34;,
+  &#34;method&#34;: &#34;urlscan_io&#34;,
+  &#34;pivot_lineage&#34;: null,
+  &#34;platform&#34;: &#34;urlscan_io&#34;,
+  &#34;raw_evidence_path&#34;: &#34;/srv/sharpeye/data/box/runs/20261130T143243250Z_url/urlscan_io.out&#34;,
+  &#34;record_id&#34;: &#34;20261130T143243250Z_url-r2&#34;,
+  &#34;run_id&#34;: &#34;20261130T143243250Z_url&#34;,
+  &#34;schema&#34;: &#34;osintagent.osint_data.v1&#34;,
+  &#34;source&#34;: null,
+  &#34;subject&#34;: {
+    &#34;canonical_id&#34;: &#34;url:https://careers.northwind-sim.example&#34;,
+    &#34;category&#34;: &#34;url&#34;,
+    &#34;seed&#34;: &#34;https://careers.northwind-sim.example&#34;
+  },
+  &#34;verification&#34;: null
+}</pre>
+</div>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <input type="hidden" name="path" value="/findings/57">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

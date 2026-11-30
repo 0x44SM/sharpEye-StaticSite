@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="16">
+<meta name="sim-key" content="/engagements/new">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · new engagement</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.16.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.16.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.16.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.16.html" data-sim-href="/exports">Exports</a>
+    
+    <a href="operations.16.html" data-sim-href="/operations">Operations</a>
+    <a href="users.16.html" data-sim-href="/users">Users</a>
+    <a href="settings.16.html" data-sim-href="/settings">Settings</a>
+    <a href="audit.16.html" data-sim-href="/audit">Audit</a>
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    lead.sim · Leader
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>New engagement — guided setup</h2>
+  <p class="muted">Four cards: the organization, its assets, the target
+    cells (employees) and the handlers. Everything is saved in one go at the
+    end.</p>
+
+  <div class="wsteps" id="wsteps">
+    <button type="button" class="wstep active" data-step="1">1 · Organization</button>
+    <button type="button" class="wstep" data-step="2">2 · Assets</button>
+    <button type="button" class="wstep" data-step="3">3 · Target cells</button>
+    <button type="button" class="wstep" data-step="4">4 · Handlers</button>
+  </div>
+
+  <form id="wizard" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+    <div class="flash error werr" id="werr" hidden></div>
+
+    <!-- STEP 1 — organization -->
+    <section class="wcard" data-step="1">
+      <h2>Organization</h2>
+      <div class="row">
+        <div>
+          <label for="target_name">Target name</label>
+          <input type="text" id="target_name" maxlength="200"
+                 placeholder="operation / engagement name">
+        </div>
+        <div>
+          <label for="target_org">Target organization</label>
+          <input type="text" id="target_org" maxlength="200"
+                 placeholder="the target company">
+        </div>
+      </div>
+      <div>
+        <label for="authorization_ref">Authorization reference
+          <span class="muted">(written authorization, required — FR1)</span></label>
+        <input type="text" id="authorization_ref" maxlength="300"
+               placeholder="AUTH-…-2026">
+      </div>
+    </section>
+
+    <!-- STEP 2 — assets -->
+    <section class="wcard" data-step="2" hidden>
+      <h2>Assets</h2>
+      <p class="muted">Declare the authorized scope of the target
+        organization — domains, CIDR ranges, IPs — and attach a photo or
+        document when you have one (NFR7).</p>
+      <div class="row">
+        <div class="fit">
+          <label for="a_type">Type</label>
+          <select id="a_type">
+            <option value="domain">domain</option><option value="ip">ip</option><option value="cidr">cidr</option><option value="url">url</option><option value="email">email</option><option value="phone">phone</option><option value="other">other</option>
+          </select>
+        </div>
+        <div>
+          <label for="a_value">Value</label>
+          <input type="text" id="a_value" maxlength="300"
+                 placeholder="example.com / 10.0.0.0-24 / …">
+        </div>
+        <div>
+          <label for="a_notes">Notes</label>
+          <input type="text" id="a_notes" maxlength="1000"
+                 placeholder="optional">
+        </div>
+        <div class="fit" id="a_file_wrap" hidden>
+          <label for="a_file">File <span class="muted">(photo / doc)</span></label>
+          <input type="file" id="a_file" class="file">
+        </div>
+        <div class="fit">
+          <label>&nbsp;</label>
+          <button type="button" class="secondary" id="a_add">Add asset</button>
+        </div>
+      </div>
+      <table id="assets_table" hidden>
+        <thead><tr><th>Type</th><th>Value</th><th>Notes</th><th>File</th>
+          <th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="muted" id="assets_empty">No assets declared yet.</p>
+    </section>
+
+    <!-- STEP 3 — target cells (employees) -->
+    <section class="wcard" data-step="3" hidden>
+      <h2>Target cells (employees)</h2>
+      <p class="muted">Every employee of the target organization is a target
+        cell. Add as many as needed — each one pops the employee card.</p>
+      <p><button type="button" id="e_add">Add employee</button></p>
+      <table id="cells_table" hidden>
+        <thead><tr><th>Name</th><th>Role</th><th>Emails</th><th>Phones</th>
+          <th>Social</th><th>Photo</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="muted" id="cells_empty">No employees added yet.</p>
+    </section>
+
+    <!-- STEP 4 — handlers -->
+    <section class="wcard" data-step="4" hidden>
+      <h2>Handlers — assigned operators</h2>
+      <p class="muted">Who works this engagement? Select the operators (and
+        yourself) that get access to the whole engagement.</p>
+      <table>
+        <thead><tr><th></th><th>Person</th><th>Role</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td><input type="checkbox" class="h-check" value="1"
+                       checked></td>
+            <td>lead.sim
+                <span class="pill active">you · owner</span></td>
+            <td>Leader</td>
+          </tr>
+          
+          <tr>
+            <td><input type="checkbox" class="h-check" value="2"
+                       ></td>
+            <td>op.sim</td>
+            <td>Operator</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      <p class="muted">Selecting yourself is stored as ownership (the schema
+        forbids self-grants); everyone else is assigned explicitly.</p>
+      <div class="wsummary" id="wsummary"></div>
+    </section>
+
+    <div class="wnav">
+      <button type="button" class="secondary" id="w_prev">Previous</button>
+      <button type="button" id="w_next">Next</button>
+      <button type="submit" id="w_save" hidden>Save engagement</button>
+    </div>
+  </form>
+
+  <noscript>
+    <div class="banner">The guided wizard needs JavaScript. Use the classic
+      form below, then add assets / cells / handlers from the engagement page
+      as before.</div>
+    <form method="post" action="/engagements/create">
+      <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+      <div class="row">
+        <div>
+          <label for="name">Engagement name</label>
+          <input type="text" name="name" id="name" required>
+        </div>
+        <div>
+          <label for="authorization_ref2">Authorization reference</label>
+          <input type="text" name="authorization_ref" id="authorization_ref2"
+                 required>
+        </div>
+      </div>
+      <p style="margin-top:12px"><button type="submit">Create</button></p>
+    </form>
+  </noscript>
+</div>
+
+<!-- the built-in employee window -->
+<div class="modal-overlay" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal_title">
+    <h2 id="modal_title">Add employee</h2>
+    <div class="row">
+      <div>
+        <label for="m_full_name">Full name</label>
+        <input type="text" id="m_full_name" maxlength="200">
+      </div>
+      <div>
+        <label for="m_role">Role / job title</label>
+        <input type="text" id="m_role" maxlength="200">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="m_work_email">Work email</label>
+        <input type="email" id="m_work_email" maxlength="200">
+      </div>
+      <div>
+        <label for="m_personal_email">Personal email</label>
+        <input type="email" id="m_personal_email" maxlength="200">
+      </div>
+    </div>
+    <div>
+      <label for="m_phones">Phones <span class="muted">(one per line)</span></label>
+      <textarea id="m_phones" rows="2"></textarea>
+    </div>
+    <h3>Social accounts</h3>
+    <div class="row">
+      <div><label for="m_instagram">Instagram</label>
+        <input type="text" id="m_instagram" maxlength="200"></div>
+      <div><label for="m_x">X / Twitter</label>
+        <input type="text" id="m_x" maxlength="200"></div>
+    </div>
+    <div class="row">
+      <div><label for="m_facebook">Facebook</label>
+        <input type="text" id="m_facebook" maxlength="200"></div>
+      <div><label for="m_linkedin">LinkedIn</label>
+        <input type="text" id="m_linkedin" maxlength="200"></div>
+    </div>
+    <div class="row">
+      <div><label for="m_threads">Threads</label>
+        <input type="text" id="m_threads" maxlength="200"></div>
+      <div><label for="m_social_other">Other <span class="muted">(one per line)</span></label>
+        <textarea id="m_social_other" rows="2"></textarea></div>
+    </div>
+    <div>
+      <label for="m_photo">Photo</label>
+      <input type="file" id="m_photo" class="file" accept="image/*">
+    </div>
+    <p class="check"><input type="checkbox" id="m_demo" checked>
+      <span>mark as DEMO content (§D.1.6) — uncheck only for authorized
+        real data</span></p>
+    <div class="flash error" id="m_err" hidden></div>
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="m_cancel">Cancel</button>
+      <button type="button" id="m_save">Add employee</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // The guided wizard — plain DOM + fetch (house no-framework posture).
+  // State lives in JS (assets / employees hold File objects the DOM file
+  // inputs cannot re-populate), then everything posts as ONE multipart
+  // FormData to the single-transaction create endpoint.
+  const state = {assets: [], employees: [], step: 1, editing: null};
+
+  const $ = (id) => document.getElementById(id);
+  const errBox = $("werr");
+  function showErr(msg, step) {
+    errBox.textContent = msg;
+    errBox.hidden = false;
+    if (step) goStep(step);
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  // ---- step navigation ----------------------------------------------------
+  function goStep(n) {
+    state.step = n;
+    document.querySelectorAll(".wcard").forEach((c) => {
+      c.hidden = Number(c.dataset.step) !== n;
+    });
+    document.querySelectorAll(".wstep").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.step) === n);
+    });
+    $("w_prev").disabled = n === 1;
+    $("w_next").hidden = n === 4;
+    $("w_save").hidden = n !== 4;
+    if (n === 4) renderSummary();
+  }
+  document.querySelectorAll(".wstep").forEach((b) =>
+    b.addEventListener("click", () => goStep(Number(b.dataset.step))));
+  $("w_prev").addEventListener("click", () => goStep(Math.max(1, state.step - 1)));
+  $("w_next").addEventListener("click", () => {
+    if (state.step === 1) {
+      const need = [["target_name", "target name"],
+                    ["target_org", "target organization"],
+                    ["authorization_ref", "authorization reference"]];
+      for (const [id, label] of need) {
+        if (!$(id).value.trim()) {
+          showErr("step 1: the " + label + " is required", 1);
+          $(id).focus();
+          return;
+        }
+      }
+    }
+    goStep(Math.min(4, state.step + 1));
+  });
+
+  // ---- assets -------------------------------------------------------------
+  $("a_add").addEventListener("click", () => {
+    const type = $("a_type").value;
+    const value = $("a_value").value.trim();
+    const notes = $("a_notes").value.trim();
+    const file = $("a_file").files[0] || null;
+    if (!value && !file) {
+      showErr("asset: declare a value or attach a file", 2);
+      return;
+    }
+    if (state.assets.some((a) => a.type === type && a.value === (value || (file ? file.name : "")))) {
+      showErr("asset: that " + type + " is already declared", 2);
+      return;
+    }
+    state.assets.push({type: type, value: value, notes: notes,
+                       file: file, fileName: file ? file.name : ""});
+    $("a_value").value = ""; $("a_notes").value = ""; $("a_file").value = "";
+    renderAssets();
+  });
+  function renderAssets() {
+    const tbody = $("assets_table").querySelector("tbody");
+    tbody.textContent = "";
+    state.assets.forEach((a, i) => {
+      const tr = document.createElement("tr");
+      for (const cellText of [a.type, a.value || "—", a.notes || "—",
+                              a.fileName || "—"]) {
+        const td = document.createElement("td");
+        td.textContent = cellText;
+        tr.appendChild(td);
+      }
+      const td = document.createElement("td");
+      const rm = document.createElement("button");
+      rm.type = "button"; rm.className = "chip-btn"; rm.textContent = "remove";
+      rm.addEventListener("click", () => {
+        state.assets.splice(i, 1); renderAssets();
+      });
+      td.appendChild(rm);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    $("assets_table").hidden = state.assets.length === 0;
+    $("assets_empty").hidden = state.assets.length > 0;
+  }
+
+  // ---- employee modal -----------------------------------------------------
+  const modal = $("modal");
+  const socialIds = {instagram: "m_instagram", x: "m_x", facebook: "m_facebook",
+                     linkedin: "m_linkedin", threads: "m_threads"};
+  function openModal(editIndex) {
+    state.editing = (editIndex === undefined) ? null : editIndex;
+    const e = (state.editing === null) ? null : state.employees[state.editing];
+    $("modal_title").textContent = e ? "Edit employee" : "Add employee";
+    $("m_save").textContent = e ? "Save changes" : "Add employee";
+    $("m_full_name").value = e ? e.full_name : "";
+    $("m_role").value = e ? e.role : "";
+    $("m_work_email").value = e ? e.work_email : "";
+    $("m_personal_email").value = e ? e.personal_email : "";
+    $("m_phones").value = e ? e.phones.join("\n") : "";
+    for (const [key, id] of Object.entries(socialIds))
+      $(id).value = (e && e.social_media[key]) ? e.social_media[key] : "";
+    $("m_social_other").value = e ? e.social_other.join("\n") : "";
+    $("m_photo").value = "";
+    $("m_demo").checked = e ? e.demo : true;
+    $("m_err").hidden = true;
+    modal.hidden = false;
+    $("m_full_name").focus();
+  }
+  function closeModal() { modal.hidden = true; state.editing = null; }
+  $("e_add").addEventListener("click", () => openModal());
+  $("m_cancel").addEventListener("click", closeModal);
+  modal.addEventListener("click", (ev) => {
+    if (ev.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !modal.hidden) closeModal();
+  });
+  $("m_save").addEventListener("click", () => {
+    const full_name = $("m_full_name").value.trim();
+    if (!full_name) {
+      $("m_err").textContent = "the employee's name is required";
+      $("m_err").hidden = false;
+      $("m_full_name").focus();
+      return;
+    }
+    const social_media = {};
+    for (const [key, id] of Object.entries(socialIds)) {
+      const v = $(id).value.trim();
+      if (v) social_media[key] = v;
+    }
+    const photo = $("m_photo").files[0] ||
+                  (state.editing !== null ? state.employees[state.editing].photo
+                                          : null);
+    const employee = {
+      full_name: full_name,
+      role: $("m_role").value.trim(),
+      work_email: $("m_work_email").value.trim(),
+      personal_email: $("m_personal_email").value.trim(),
+      phones: $("m_phones").value.split("\n").map((s) => s.trim()).filter(Boolean),
+      social_media: social_media,
+      social_other: $("m_social_other").value.split("\n").map((s) => s.trim()).filter(Boolean),
+      photo: photo,
+      photoName: photo
+                 ? ($("m_photo").files[0] ? $("m_photo").files[0].name
+                    : state.employees[state.editing].photoName)
+                 : "",
+      demo: $("m_demo").checked,
+    };
+    if (state.editing === null) state.employees.push(employee);
+    else state.employees[state.editing] = employee;
+    closeModal();
+    renderCells();
+  });
+  function renderCells() {
+    const tbody = $("cells_table").querySelector("tbody");
+    tbody.textContent = "";
+    state.employees.forEach((e, i) => {
+      const tr = document.createElement("tr");
+      const social = Object.values(e.social_media).concat(e.social_other);
+      for (const cellText of [
+          e.full_name, e.role || "—",
+          [e.work_email, e.personal_email].filter(Boolean).join(" · ") || "—",
+          e.phones.join(" · ") || "—",
+          social.join(" · ") || "—",
+          e.photoName || "—"]) {
+        const td = document.createElement("td");
+        td.textContent = cellText;
+        tr.appendChild(td);
+      }
+      const td = document.createElement("td");
+      const edit = document.createElement("button");
+      edit.type = "button"; edit.className = "chip-btn"; edit.textContent = "edit";
+      edit.addEventListener("click", () => openModal(i));
+      const rm = document.createElement("button");
+      rm.type = "button"; rm.className = "chip-btn"; rm.textContent = "remove";
+      rm.addEventListener("click", () => {
+        state.employees.splice(i, 1); renderCells();
+      });
+      td.appendChild(edit);
+      td.appendChild(document.createTextNode(" "));
+      td.appendChild(rm);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    $("cells_table").hidden = state.employees.length === 0;
+    $("cells_empty").hidden = state.employees.length > 0;
+  }
+
+  // ---- summary + submit ---------------------------------------------------
+  function renderSummary() {
+    const org = $("target_org").value.trim() || "—";
+    const handlers = document.querySelectorAll(".h-check:checked").length;
+    $("wsummary").textContent =
+      "About to save — target organization: " + org +
+      " · " + state.assets.length + " asset(s)" +
+      " · " + state.employees.length + " target cell(s)" +
+      " · " + handlers + " handler(s).";
+  }
+
+  $("wizard").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    errBox.hidden = true;
+    const fd = new FormData();
+    fd.append("csrf_token",
+              document.querySelector("#wizard [name=csrf_token]").value);
+    fd.append("target_name", $("target_name").value.trim());
+    fd.append("target_org", $("target_org").value.trim());
+    fd.append("authorization_ref", $("authorization_ref").value.trim());
+    const assetsJson = state.assets.map((a, i) => {
+      const row = {asset_type: a.type, value: a.value, notes: a.notes,
+                   has_file: !!a.file};
+      if (a.file) fd.append("asset_file_" + i, a.file, a.fileName);
+      return row;
+    });
+    const employeesJson = state.employees.map((e, i) => {
+      const row = {
+        full_name: e.full_name, role: e.role,
+        work_email: e.work_email, personal_email: e.personal_email,
+        phones: e.phones, social_media: e.social_media,
+        social_other: e.social_other,
+        demo: e.demo,
+        has_photo: !!e.photo,
+      };
+      if (e.photo) fd.append("employee_photo_" + i, e.photo, e.photoName);
+      return row;
+    });
+    fd.append("assets", JSON.stringify(assetsJson));
+    fd.append("employees", JSON.stringify(employeesJson));
+    fd.append("handlers", JSON.stringify(
+      Array.from(document.querySelectorAll(".h-check:checked"))
+        .map((c) => Number(c.value))));
+    $("w_save").disabled = true;
+    try {
+      const r = await fetch("/engagements/new",
+                            {method: "POST", body: fd});
+      const data = await r.json();
+      if (data.ok) { window.location = data.url; return; }
+      showErr(data.error || "the wizard could not save the engagement",
+              data.step || 0);
+    } catch (e) {
+      showErr("the wizard could not reach the server — try again", 0);
+    }
+    $("w_save").disabled = false;
+  });
+
+  renderAssets();
+  renderCells();
+  goStep(1);
+</script>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+      <input type="hidden" name="path" value="/engagements/new">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

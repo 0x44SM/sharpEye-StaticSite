@@ -1,0 +1,10 @@
+$ crtsh northwind-sim.example
+{
+ "query": "northwind-sim.example",
+ "count": 2,
+ "certificates": [
+  "CN=*.northwind-sim.example (2026-02)",
+  "CN=vpn.northwind-sim.example (2025-11)"
+ ]
+}
+--- exit 0 ---

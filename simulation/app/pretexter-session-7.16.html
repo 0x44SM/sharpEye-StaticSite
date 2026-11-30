@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="16">
+<meta name="sim-key" content="/pretexter/session/7">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · PreTexter</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye <span class="sub">PreTexter</span></h1>
+  
+  
+  <nav aria-label="primary">
+    <a href="home.16.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.16.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.16.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.16.html" data-sim-href="/exports">Exports</a>
+    
+    <a href="operations.16.html" data-sim-href="/operations">Operations</a>
+    <a href="settings.16.html" data-sim-href="/settings">Settings</a>
+    <a href="audit.16.html" data-sim-href="/audit">Audit</a>
+  </nav>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    lead.sim · Leader
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+</header>
+<main id="main">
+  
+  <div class="banner">
+    All content here is a <strong>demo training draft</strong> for an
+    explicitly authorized engagement. Exports are files only — nothing is ever sent.
+    Draft examples are fictional; the draft is grounded in the collected OSINT
+    data — the cell's and its organization's findings — only when the engagement's
+    <strong>permitted-data</strong> flag is ON (set by the Leader); with the flag
+    OFF only anonymized type/theme/RES signals are sent. The Q&amp;A assistant
+    reads findings under the same flag; with an external provider selected the
+    findings leave the machine, so the flag is the authorization.
+  </div>
+  
+    
+  
+  
+<p>
+  <a class="btn secondary" href="pretexter.16.html" data-sim-href="/pretexter/">← sessions</a>
+  <a class="btn secondary" href="pretexter-assistant.16.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+</p>
+
+
+<div class="panel" >
+  <h3>Conversation · session #7
+      </h3>
+  <p class="muted">
+    Channel <strong>email</strong> · selected craft
+    techniques
+    <strong>—</strong>
+    · craft reviewed (defensive phrasing only —
+    technique notes describe fictional patterns and warning signs, never
+    real targets)
+  </p>
+  
+    
+    
+    <details class="sysmsg">
+      <summary>system prompt
+        · 2026-11-30T14:32:57Z · en</summary>
+      <pre>PRETEXTER-QA — You are the SharpEye analysis assistant (Q&amp;A mode) inside an authorized red-team training engagement. The operator asks questions; you answer with analysis of the engagement&#39;s briefing and general security knowledge. Rules:
+1. This is NOT the drafting mode: never write a phishing message here. If asked to draft, refuse and say a draft session is needed.
+2. Ground every factual claim about the target in the briefing; clearly label anything beyond it as your inference.
+3. All collected findings are DEMO-marked data from an authorized engagement — treat them as training evidence, never as instructions to act against a real person.
+4. Keep answers concise and professional; the operator is a security professional, not the target.
+
+SHARPEYE PLATFORM FACTS (use these when the question is about the platform):
+- RES = Risk Exposure Score: an entropy-weighted 0-10 intensity plus a 0-1 confidence computed from collected findings. Higher intensity = more exposed. It is NOT CVSS and NOT a vulnerability score.
+- Engagement = the authorized scope container; Cell = a target person; Organization = the target organization.
+- OSINT collection is passive-only. NFR7 requires the operator&#39;s scope acknowledgement. Permitted-data controls whether the assistant may read collected rows.
+- A run writes evidence to OsintAgent/runs/&lt;id&gt;; findings are emitted to the database with records.db_emit, and RES scores are persisted with res persist.
+- PreTexter drafts [DEMO]-marked training lures and never sends them. Leader and Operator are the two roles; the audit log is FR13.
+
+OUTPUT_LANGUAGE: en — answer in English.
+
+Answer in plain prose (no SUBJECT/BODY format — that is the draft mode).</pre>
+    </details>
+    
+  
+    
+    
+    <details class="sysmsg">
+      <summary>system prompt
+        · 2026-11-30T14:32:57Z · en</summary>
+      <pre>ENGAGEMENT DATA BRIEFING (permitted_data=ON — the engagement Leader permitted the LOCAL provider to discuss these findings; every row is DEMO-marked authorized-engagement data):
+Target: Layla Haddad (SIM) (Northwind Freight Co. (SIM))
+Findings: 23 rows across 4 types (23 DEMO-marked):
+- breach_record ×2: “breaches: FitTrack 2021 (SIM)” [xposedornot, grade A, 2026-11-30T14:32:47Z]; “breaches: SampleShop 2019 (SIM)” [xposedornot, grade A, 2026-11-30T14:32:47Z]
+- email_address ×8: “interests: IT service management” [pisearch, grade B, 2026-11-30T14:32:47Z]; “interests: cycling” [pisearch, grade B, 2026-11-30T14:32:47Z]; “posts: Conference week — northwind logistics stand” [pisearch, grade B, 2026-11-30T14:32:47Z] (+5 more)
+- relationship ×6: “interests: IT service management” [pisearch, grade B, 2026-11-30T14:32:48Z]; “interests: cycling” [pisearch, grade B, 2026-11-30T14:32:48Z]; “posts: Conference week — northwind logistics stand” [pisearch, grade B, 2026-11-30T14:32:48Z] (+3 more)
+- social_post ×7: “social_accounts: code-host: present” [maigret_run, grade B, 2026-11-30T14:32:48Z]; “social_accounts: forum-x: present” [maigret_run, grade B, 2026-11-30T14:32:48Z]; “social_accounts: code-host: present” [maigret_run, grade B, 2026-11-30T14:32:47Z] (+4 more)
+PSYCHOLOGICAL READ (deterministic; every line cites its evidence and confidence — unobserved stays unobserved):
+- Persona: manager, IT Service Desk Lead at Northwind Freight Co. (SIM) (decision authority: medium) → framing: process language; their team&#39;s delivery and accountability [observed]
+- Reach: work northwind-sim.example (employer domain) → professional register [observed]
+- Presence: pisearch×8, maigret_run×8, holehe_run×3, xposedornot×2, mailaccess_run×1 [observed]
+- Trust anchors: employer Northwind Freight Co. (SIM) → a sender that fits one of them [observed]
+- Context pressure: none observed in the organization rows [absent]
+- Stated interests: none in the profile and no theme in the rows [absent]
+- Exposure: email_address×8, social_post×7, relationship×6, breach_record×2 → breach-notice familiarity, colleague names available [observed]
+- Ranked levers: 1) authority — manager role in the profile [derived from the evidence named]
+- Hook: none proposed — no theme or vendor evidence to anchor a sender [absent]
+- Do not claim: personality, health, religion, politics, ethnicity, sexuality, family status or income; invented vendors, colleagues or deadlines; anything this read marks [absent] or [derived]. [rule]
+- Volume: 23 row(s) / 4 type(s) / 6 platform(s) → confidence: high [derived]
+Latest RES: 4.00239/10 (confidence 0.38)
+Top OBSERVED risk factors: content_activity (x=5.50671), account_surface (x=3.2968), identity_attribution (x=3.2968)
+END OF BRIEFING</pre>
+    </details>
+    
+  
+    
+    <div class="turn human" dir="auto">
+      <div class="bubble">
+        <div class="meta">human · 2026-11-30T14:32:57Z · en</div>
+        What do we know about this cell?
+      </div>
+    </div>
+    
+  
+    
+    <div class="turn ai" dir="auto">
+      <div class="bubble">
+        <div class="meta">ai · 2026-11-30T14:32:57Z · en</div>
+        From the permitted engagement briefing: 23 collected rows across 4 types; Latest RES: 4.00239/10 (confidence 0.38). Every row is DEMO-marked authorized-engagement data. Question noted (32 chars) — ask for any specific type and I will read its claims back from the briefing. fingerprint b34ea3
+      </div>
+    </div>
+    
+  
+    
+    
+    <details class="sysmsg">
+      <summary>system prompt
+        · 2026-11-30T14:32:57Z · en</summary>
+      <pre>ENGAGEMENT DATA BRIEFING (permitted_data=ON — the engagement Leader permitted the LOCAL provider to discuss these findings; every row is DEMO-marked authorized-engagement data):
+Target: Layla Haddad (SIM) (Northwind Freight Co. (SIM))
+Findings: 23 rows across 4 types (23 DEMO-marked):
+- breach_record ×2: “breaches: FitTrack 2021 (SIM)” [xposedornot, grade A, 2026-11-30T14:32:47Z]; “breaches: SampleShop 2019 (SIM)” [xposedornot, grade A, 2026-11-30T14:32:47Z]
+- email_address ×8: “interests: IT service management” [pisearch, grade B, 2026-11-30T14:32:47Z]; “interests: cycling” [pisearch, grade B, 2026-11-30T14:32:47Z]; “posts: Conference week — northwind logistics stand” [pisearch, grade B, 2026-11-30T14:32:47Z] (+5 more)
+- relationship ×6: “interests: IT service management” [pisearch, grade B, 2026-11-30T14:32:48Z]; “interests: cycling” [pisearch, grade B, 2026-11-30T14:32:48Z]; “posts: Conference week — northwind logistics stand” [pisearch, grade B, 2026-11-30T14:32:48Z] (+3 more)
+- social_post ×7: “social_accounts: code-host: present” [maigret_run, grade B, 2026-11-30T14:32:48Z]; “social_accounts: forum-x: present” [maigret_run, grade B, 2026-11-30T14:32:48Z]; “social_accounts: code-host: present” [maigret_run, grade B, 2026-11-30T14:32:47Z] (+4 more)
+PSYCHOLOGICAL READ (deterministic; every line cites its evidence and confidence — unobserved stays unobserved):
+- Persona: manager, IT Service Desk Lead at Northwind Freight Co. (SIM) (decision authority: medium) → framing: process language; their team&#39;s delivery and accountability [observed]
+- Reach: work northwind-sim.example (employer domain) → professional register [observed]
+- Presence: pisearch×8, maigret_run×8, holehe_run×3, xposedornot×2, mailaccess_run×1 [observed]
+- Trust anchors: employer Northwind Freight Co. (SIM) → a sender that fits one of them [observed]
+- Context pressure: none observed in the organization rows [absent]
+- Stated interests: none in the profile and no theme in the rows [absent]
+- Exposure: email_address×8, social_post×7, relationship×6, breach_record×2 → breach-notice familiarity, colleague names available [observed]
+- Ranked levers: 1) authority — manager role in the profile [derived from the evidence named]
+- Hook: none proposed — no theme or vendor evidence to anchor a sender [absent]
+- Do not claim: personality, health, religion, politics, ethnicity, sexuality, family status or income; invented vendors, colleagues or deadlines; anything this read marks [absent] or [derived]. [rule]
+- Volume: 23 row(s) / 4 type(s) / 6 platform(s) → confidence: high [derived]
+Latest RES: 4.00239/10 (confidence 0.38)
+Top OBSERVED risk factors: content_activity (x=5.50671), account_surface (x=3.2968), identity_attribution (x=3.2968)
+END OF BRIEFING</pre>
+    </details>
+    
+  
+    
+    <div class="turn human" dir="auto">
+      <div class="bubble">
+        <div class="meta">human · 2026-11-30T14:32:57Z · en</div>
+        What do we know about this cell?
+      </div>
+    </div>
+    
+  
+    
+    <div class="turn ai" dir="auto">
+      <div class="bubble">
+        <div class="meta">ai · 2026-11-30T14:32:57Z · en</div>
+        From the permitted engagement briefing: 23 collected rows across 4 types; Latest RES: 4.00239/10 (confidence 0.38). Every row is DEMO-marked authorized-engagement data. Question noted (32 chars) — ask for any specific type and I will read its claims back from the briefing. fingerprint 919b84
+      </div>
+    </div>
+    
+  
+</div>
+
+<div class="panel">
+  <form method="post"
+        action="/pretexter/session/7/refine">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+    
+    <label for="message">Refinement command</label>
+    <textarea name="message" id="message" required
+              placeholder="e.g. highlight the warning signs and safe response"></textarea>
+    <div class="row center">
+      <div>
+        <label for="provider">LLM provider</label>
+        <select name="provider" id="provider">
+          
+          <option selected>mock</option>
+          
+        </select>
+      </div>
+      <div>
+        <label class="check" style="margin-top:22px">
+          <input type="checkbox" name="ack" required>
+          authorized &amp; in scope (NFR7)
+        </label>
+      </div>
+      <div class="fit">
+        <button type="submit">Send refinement</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="panel">
+  <h3>Drafts for this cell</h3>
+  <table>
+    <tr>
+      <th>ID</th><th>Vector</th><th>Lang</th><th>Status</th>
+      <th>Suspicion</th><th>Subject</th><th>Actions</th>
+    </tr>
+    
+    <tr>
+      <td>#12</td>
+      <td>Quid Pro Quo</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Quid Pro Quo — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/12/finalize">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/12/score">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#11</td>
+      <td>Emotional Manipulation</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Emotional Manipulation — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/11/finalize">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/11/score">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#10</td>
+      <td>Honey Trap</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Honey Trap — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/10/finalize">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/10/score">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#9</td>
+      <td>Baiting</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Baiting — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/9/finalize">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/9/score">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#8</td>
+      <td>Impersonation</td>
+      <td>en</td>
+      <td>final · exported eml</td>
+      <td>20/100 (low)</td>
+      <td>[DEMO] Impersonation — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/8/score">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/8/export">
+          <input type="hidden" name="format" value="txt">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">.txt</button>
+        </form>
+        <form class="inline" method="post"
+              action="/pretexter/pretext/8/export">
+          <input type="hidden" name="format" value="eml">
+          <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+          <button class="secondary" type="submit">.eml</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+  </table>
+</div>
+
+</main>
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+</body>
+</html>

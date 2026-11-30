@@ -1,0 +1,9 @@
+$ gravatar info@northwind-sim.example
+{
+ "query": "info@northwind-sim.example",
+ "count": 1,
+ "avatars": [
+  "https://avatars.example/u/nwf-desk-lead.png"
+ ]
+}
+--- exit 0 ---

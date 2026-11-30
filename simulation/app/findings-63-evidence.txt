@@ -1,0 +1,11 @@
+$ leakcheck https://careers.northwind-sim.example
+{
+ "query": "https://careers.northwind-sim.example",
+ "count": 3,
+ "breaches": [
+  "SampleShop 2019 (SIM)",
+  "FitTrack 2021 (SIM)",
+  "ForumBoard 2023 (SIM)"
+ ]
+}
+--- exit 0 ---

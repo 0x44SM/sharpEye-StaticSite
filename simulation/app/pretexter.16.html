@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="16">
+<meta name="sim-key" content="/pretexter/">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · PreTexter</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye <span class="sub">PreTexter</span></h1>
+  
+  
+  <nav aria-label="primary">
+    <a href="home.16.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.16.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.16.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.16.html" data-sim-href="/exports">Exports</a>
+    
+    <a href="operations.16.html" data-sim-href="/operations">Operations</a>
+    <a href="settings.16.html" data-sim-href="/settings">Settings</a>
+    <a href="audit.16.html" data-sim-href="/audit">Audit</a>
+  </nav>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    lead.sim · Leader
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+</header>
+<main id="main">
+  
+  <div class="banner">
+    All content here is a <strong>demo training draft</strong> for an
+    explicitly authorized engagement. Exports are files only — nothing is ever sent.
+    Draft examples are fictional; the draft is grounded in the collected OSINT
+    data — the cell's and its organization's findings — only when the engagement's
+    <strong>permitted-data</strong> flag is ON (set by the Leader); with the flag
+    OFF only anonymized type/theme/RES signals are sent. The Q&amp;A assistant
+    reads findings under the same flag; with an external provider selected the
+    findings leave the machine, so the flag is the authorization.
+  </div>
+  
+    
+  
+  
+
+
+
+<div class="panel">
+  Acting operator: <strong>#1</strong>
+  (identity comes from the authenticated session — the backbone ignores the
+  <code>?user=</code> parameter)
+</div>
+
+
+
+<div class="panel">
+  <h3>Start a new PreTexter session</h3>
+  
+  <form method="post" action="/pretexter/session/new">
+    <input type="hidden" name="csrf_token" value="Na40WjADLgiBs5XUdwOWTJ1Zu5UQh7TdOPYdVJ02SGk">
+    
+    <div class="row">
+      <div>
+        <label for="cell_id">Target cell (authorization and RES)</label>
+        <select name="cell_id" id="cell_id">
+          
+          <option value="1">
+            #1 — Demo Target Alpha-One (Demo Corp (Riyadh)) · Engagement Alpha (DEMO) · RES 7.2
+          </option>
+          
+          <option value="2">
+            #2 — Demo Target Bravo-One (Example Est. (Jeddah)) · Engagement Bravo (DEMO)
+          </option>
+          
+          <option value="3">
+            #3 — Layla Haddad (SIM) (Northwind Freight Co. (SIM)) · Operation Lantern (SIM) · RES 4.0
+          </option>
+          
+          <option value="4">
+            #4 — Omar Rahimi (SIM) (Northwind Freight Co. (SIM)) · Operation Lantern (SIM)
+          </option>
+          
+          <option value="5">
+            #5 — Sara Kanaan (SIM) (Northwind Freight Co. (SIM)) · Operation Lantern (SIM)
+          </option>
+          
+        </select>
+      </div>
+      <div>
+        <label for="attack_type">Attack vector</label>
+        <select name="attack_type" id="attack_type">
+          <option>Baiting</option><option>Scareware</option><option>Honey Trap</option><option>Quid Pro Quo</option><option>Tailgating</option><option>Impersonation</option><option>Emotional Manipulation</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="language">Language</label>
+        <select name="language" id="language">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+      <div>
+        <label for="channel">Channel (shapes the training example)</label>
+        <select name="channel" id="channel">
+          
+          <option value="email" selected>email</option>
+          
+          <option value="sms" >sms</option>
+          
+          <option value="bec" >bec</option>
+          
+          <option value="voice" >voice</option>
+          
+          <option value="social" >social</option>
+          
+          <option value="physical" >physical</option>
+          
+        </select>
+      </div>
+      <div>
+        <label for="provider">LLM provider</label>
+        <select name="provider" id="provider">
+          
+          <option selected>mock</option>
+          
+        </select>
+      </div>
+    </div>
+    <label class="check" style="margin-top:10px">
+      <input type="checkbox" name="ack" required>
+      I confirm this engagement is authorized and all targets are within the
+      agreed scope (NFR7).
+    </label>
+    <p><button type="submit">Start session &amp; create training example</button></p>
+  </form>
+  
+</div>
+
+<div class="panel">
+  <h3>Assigned cells</h3>
+  <table>
+    <tr><th>Cell</th><th>Target</th><th>Org</th><th>Engagement</th><th>RES</th></tr>
+    
+    <tr>
+      <td>#1</td><td>Demo Target Alpha-One</td><td>Demo Corp (Riyadh)</td>
+      <td>Engagement Alpha (DEMO)</td>
+      <td>7.2</td>
+    </tr>
+    
+    <tr>
+      <td>#2</td><td>Demo Target Bravo-One</td><td>Example Est. (Jeddah)</td>
+      <td>Engagement Bravo (DEMO)</td>
+      <td>—</td>
+    </tr>
+    
+    <tr>
+      <td>#3</td><td>Layla Haddad (SIM)</td><td>Northwind Freight Co. (SIM)</td>
+      <td>Operation Lantern (SIM)</td>
+      <td>4.0</td>
+    </tr>
+    
+    <tr>
+      <td>#4</td><td>Omar Rahimi (SIM)</td><td>Northwind Freight Co. (SIM)</td>
+      <td>Operation Lantern (SIM)</td>
+      <td>—</td>
+    </tr>
+    
+    <tr>
+      <td>#5</td><td>Sara Kanaan (SIM)</td><td>Northwind Freight Co. (SIM)</td>
+      <td>Operation Lantern (SIM)</td>
+      <td>—</td>
+    </tr>
+    
+  </table>
+</div>
+
+
+</main>
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+</body>
+</html>

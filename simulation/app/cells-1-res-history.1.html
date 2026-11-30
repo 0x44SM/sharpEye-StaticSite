@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="1">
+<meta name="sim-key" content="/cells/1/res-history">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · RES history — Demo Target Alpha-One</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.1.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.1.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.1.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.1.html" data-sim-href="/exports">Exports</a>
+    
+    <a href="operations.1.html" data-sim-href="/operations">Operations</a>
+    <a href="users.1.html" data-sim-href="/users">Users</a>
+    <a href="settings.1.html" data-sim-href="/settings">Settings</a>
+    <a href="audit.1.html" data-sim-href="/audit">Audit</a>
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    lead.sim · Leader
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Demo Target Alpha-One (Demo Corp (Riyadh))</h2>
+  
+  <p class="muted">Latest snapshot: 2026-11-30T14:32:35Z</p>
+  <h3>Intensity S <span class="muted">(0–10)</span></h3>
+  <svg viewBox="0 0 560 200" width="100%" role="img" aria-label="Intensity S chart"><line x1="40" y1="16" x2="40" y2="172" stroke="#3a2226"/><line x1="40" y1="172" x2="548" y2="172" stroke="#3a2226"/><polyline points="40.0,72.2 548.0,59.7" fill="none" stroke="#ff3333"/><g fill="#ff3333"><circle cx="40.0" cy="72.2" r="3"/><circle cx="548.0" cy="59.7" r="3"/></g><g fill="#bda3a8"><text x="40.0" y="192" font-size="11">2026-11-30T14:32:35Z</text><text x="548.0" y="192" font-size="11" text-anchor="end">2026-11-30T14:32:35Z</text><text x="4" y="26" font-size="11">10</text><text x="4" y="172" font-size="11">0</text></g></svg>
+  <h3>Confidence C <span class="muted">(0–1)</span></h3>
+  <svg viewBox="0 0 560 200" width="100%" role="img" aria-label="Confidence C chart"><line x1="40" y1="16" x2="40" y2="172" stroke="#3a2226"/><line x1="40" y1="172" x2="548" y2="172" stroke="#3a2226"/><polyline points="40.0,59.7 548.0,39.4" fill="none" stroke="#ff3333"/><g fill="#ff3333"><circle cx="40.0" cy="59.7" r="3"/><circle cx="548.0" cy="39.4" r="3"/></g><g fill="#bda3a8"><text x="40.0" y="192" font-size="11">2026-11-30T14:32:35Z</text><text x="548.0" y="192" font-size="11" text-anchor="end">2026-11-30T14:32:35Z</text><text x="4" y="26" font-size="11">1</text><text x="4" y="172" font-size="11">0</text></g></svg>
+  <h3>Factors (latest snapshot — FR6 explainability)</h3>
+  <table>
+    <tr><th>id</th><th>τ</th><th>x</th><th>w</th><th>basis</th><th>note</th></tr>
+    
+    <tr>
+      <td>social_exposure</td><td></td>
+      <td>unknown</td>
+      <td>—</td>
+      <td></td><td></td>
+    </tr>
+    
+    <tr>
+      <td>life_events</td><td></td>
+      <td>unknown</td>
+      <td>—</td>
+      <td></td><td></td>
+    </tr>
+    
+    <tr>
+      <td>sentiment_volatility</td><td></td>
+      <td>unknown</td>
+      <td>—</td>
+      <td></td><td></td>
+    </tr>
+    
+    <tr>
+      <td>infrastructure_exposure</td><td></td>
+      <td>unknown</td>
+      <td>—</td>
+      <td></td><td></td>
+    </tr>
+    
+    <tr>
+      <td>professional_footprint</td><td></td>
+      <td>unknown</td>
+      <td>—</td>
+      <td></td><td></td>
+    </tr>
+    
+    <tr>
+      <td>email_pattern</td><td></td>
+      <td>unknown</td>
+      <td>—</td>
+      <td></td><td></td>
+    </tr>
+    
+  </table>
+  
+</div>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <input type="hidden" name="path" value="/cells/1/res-history">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

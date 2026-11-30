@@ -1,0 +1,15 @@
+$ subfinder northwind-sim.example
+{
+ "query": "northwind-sim.example",
+ "count": 7,
+ "subdomains": [
+  "mail.northwind-sim.example",
+  "vpn.northwind-sim.example",
+  "careers.northwind-sim.example",
+  "portal.northwind-sim.example",
+  "cdn.northwind-sim.example",
+  "hr.northwind-sim.example",
+  "intranet-sso.northwind-sim.example"
+ ]
+}
+--- exit 0 ---

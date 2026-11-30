@@ -1,0 +1,10 @@
+$ xposedornot info@northwind-sim.example
+{
+ "query": "info@northwind-sim.example",
+ "count": 2,
+ "breaches": [
+  "SampleShop 2019 (SIM)",
+  "FitTrack 2021 (SIM)"
+ ]
+}
+--- exit 0 ---

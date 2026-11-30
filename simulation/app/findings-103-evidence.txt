@@ -1,0 +1,14 @@
+$ pisearch Layla Haddad (SIM)
+{
+ "query": "Layla Haddad (SIM)",
+ "count": 4,
+ "posts": [
+  "Proud to support our northwind service desk team this quarter",
+  "Conference week \u2014 northwind logistics stand"
+ ],
+ "interests": [
+  "cycling",
+  "IT service management"
+ ]
+}
+--- exit 0 ---
