@@ -1,9 +1,0 @@
-$ ripestat 203.0.113.0/28
-{
- "query": "203.0.113.0/28",
- "count": 1,
- "hosting_records": [
-  "SIM-HOSTING-NET 203.0.113.0/24"
- ]
-}
---- exit 0 ---

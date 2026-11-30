@@ -1,13 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SharpEye · digital twin</title>
-  <meta http-equiv="refresh" content="0; url=app/index.html">
-  <script>try { sessionStorage.removeItem("sharpeye-twin"); } catch (e) {} location.replace("app/index.html");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharpEye | Executive Demo</title>
+    <meta name="description" content="Click through a SharpEye engagement: from authorized scope to discovery, risk score, awareness training and a clean close.">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="demo.css">
 </head>
-<body style="background:#120b0e;color:#f4eaec;font-family:monospace;padding:16px">
-  <p>Opening the SharpEye digital twin… <a style="color:#ff3333" href="app/index.html">continue</a></p>
+<body>
+    <header class="bar">
+        <div class="logo"><i class="fa-solid fa-eye"></i> SharpEye <span class="tag">Executive demo</span></div>
+        <ol class="stepper" id="stepper" aria-label="Demo steps"></ol>
+    </header>
+
+    <main id="stage" aria-live="polite"></main>
+
+    <footer class="kpis" aria-label="Engagement results so far">
+        <div class="kpi"><span class="kpi__label">Findings</span><strong id="k-findings">—</strong></div>
+        <div class="kpi"><span class="kpi__label">Org risk</span><strong id="k-risk">—</strong></div>
+        <div class="kpi"><span class="kpi__label">Training scenario</span><strong id="k-train">—</strong></div>
+        <div class="kpi"><span class="kpi__label">Data after close</span><strong id="k-data">—</strong></div>
+    </footer>
+
+    <p class="fine">Fictional company and people · results produced by the real SharpEye platform · nothing is ever sent to anyone</p>
+
+    <script src="demo.js"></script>
 </body>
 </html>

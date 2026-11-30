@@ -599,7 +599,7 @@
             color: var(--bg-dark);
         }
 
-        /* Simulation Section (digital twin) */
+        /* Simulation Section (executive demo) */
         .sim-window {
             width: 100%;
             max-width: 1200px;
@@ -971,25 +971,25 @@
         </div>
     </section>
 
-    <!-- Simulation Section (digital twin) -->
+    <!-- Simulation Section (executive demo) -->
     <section id="simulation">
-        <h2 class="section-title reveal">Digital <span>Twin</span></h2>
+        <h2 class="section-title reveal">Live <span>Demo</span></h2>
         <div class="section-divider reveal"></div>
-        <p class="section-subtitle reveal">Run a full SharpEye engagement yourself: the real platform pages, filled with fictional data. Sign in, launch OSINT, emit the findings, score the risk, draft a demo pretext, then close &amp; purge. Nothing runs and nothing is sent.</p>
+        <p class="section-subtitle reveal">Six clicks from signed mandate to measurable risk: scope, discover, analyze, score, train and close. Real SharpEye results on a fictional company. Nothing is collected and nothing is sent.</p>
 
         <div class="sim-window reveal">
             <div class="terminal-header">
                 <span class="dot red"></span>
                 <span class="dot yellow"></span>
                 <span class="dot green"></span>
-                <span class="terminal-title">sharpeye://digital-twin</span>
+                <span class="terminal-title">sharpeye://executive-demo</span>
             </div>
-            <iframe id="sim-frame" src="simulation/index.html" title="SharpEye digital twin" loading="lazy"></iframe>
+            <iframe id="sim-frame" src="simulation/index.html" title="SharpEye executive demo" loading="lazy"></iframe>
         </div>
 
         <div class="btn-group sim-actions reveal">
             <a href="simulation/index.html" target="_blank" rel="noopener" class="btn btn-primary">[ OPEN_FULLSCREEN ]</a>
-            <button type="button" class="btn btn-secondary" id="sim-restart">[ RESTART_SIMULATION ]</button>
+            <button type="button" class="btn btn-secondary" id="sim-restart">[ RESTART_DEMO ]</button>
         </div>
     </section>
 
@@ -1110,7 +1110,7 @@
             });
         });
 
-        // Digital twin: restart from the sign-in page
+        // Live demo: restart from step one
         document.getElementById('sim-restart').addEventListener('click', () => {
             document.getElementById('sim-frame').src = 'simulation/index.html';
         });

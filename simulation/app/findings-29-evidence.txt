@@ -1,9 +1,0 @@
-$ rdap northwind-sim.example
-{
- "query": "northwind-sim.example",
- "count": 1,
- "whois_records": [
-  "registrar: Example Registrar SIM \u00b7 created 2014-03-02 \u00b7 northwind-sim.example"
- ]
-}
---- exit 0 ---
