@@ -1,0 +1,13 @@
+$ metagoofil_run northwind-sim.example
+{
+ "query": "northwind-sim.example",
+ "count": 3,
+ "documents": [
+  "https://northwind-sim.example/files/northwind-annual-brochure.pdf",
+  "https://careers.northwind-sim.example/northwind-onboarding-guide.docx"
+ ],
+ "doc_metadata": [
+  "author: IT Dept (northwind) \u00b7 Office 16.0"
+ ]
+}
+--- exit 0 ---

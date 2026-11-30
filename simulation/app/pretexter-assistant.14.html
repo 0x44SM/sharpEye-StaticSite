@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="14">
+<meta name="sim-key" content="/pretexter/assistant">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · PreTexter</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye <span class="sub">PreTexter</span></h1>
+  
+  
+  <nav aria-label="primary">
+    <a href="home.5.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.9.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.14.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.13.html" data-sim-href="/exports">Exports</a>
+    
+  </nav>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    op.sim · Operator
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+</header>
+<main id="main">
+  
+  <div class="banner">
+    All content here is a <strong>demo training draft</strong> for an
+    explicitly authorized engagement. Exports are files only — nothing is ever sent.
+    Draft examples are fictional; the draft is grounded in the collected OSINT
+    data — the cell's and its organization's findings — only when the engagement's
+    <strong>permitted-data</strong> flag is ON (set by the Leader); with the flag
+    OFF only anonymized type/theme/RES signals are sent. The Q&amp;A assistant
+    reads findings under the same flag; with an external provider selected the
+    findings leave the machine, so the flag is the authorization.
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Assistant Q&amp;A (S10)</h2>
+  <p class="muted">
+    Ask analysis questions about an engagement's collected data —
+    “what do we know about this cell?”, “which exposure stands out?”.
+    The provider is selectable below (default: <code>mock</code>,
+    set in Settings → Assistant Q&amp;A). Collected findings enter the context
+    when the engagement's <strong>permitted-data</strong> flag is ON
+    (Leader-set, audited) — with the flag OFF only anonymized type/theme/RES
+    signals are sent. With an external provider the findings leave the machine,
+    so the flag is the authorization for that. Every turn is audited
+    (pretext_qa) with a question hash and <code>briefing=full|allowlist</code>,
+    never the question text.
+  </p>
+</div>
+
+
+
+
+<div class="panel">
+  <h3>Ask a question</h3>
+  <form method="post" action="/pretexter/assistant/ask">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+    
+    <div class="row">
+      <div>
+        <label for="cell_id">Cell (its engagement's data is the context)</label>
+        <select name="cell_id" id="cell_id">
+          
+          <option value="1">
+            #1 — Demo Target Alpha-One (Engagement Alpha (DEMO))
+            · permitted-data OFF
+          </option>
+          
+          <option value="2">
+            #2 — Demo Target Bravo-One (Engagement Bravo (DEMO))
+            · permitted-data OFF
+          </option>
+          
+          <option value="3">
+            #3 — Layla Haddad (SIM) (Operation Lantern (SIM))
+            · permitted-data ON
+          </option>
+          
+          <option value="4">
+            #4 — Omar Rahimi (SIM) (Operation Lantern (SIM))
+            · permitted-data ON
+          </option>
+          
+          <option value="5">
+            #5 — Sara Kanaan (SIM) (Operation Lantern (SIM))
+            · permitted-data ON
+          </option>
+          
+        </select>
+      </div>
+      <div>
+        <label for="provider">Provider</label>
+        <select name="provider" id="provider">
+          
+          <option value="mock" selected>mock</option>
+          
+        </select>
+      </div>
+    </div>
+    <label for="question">Question</label>
+    <textarea name="question" id="question" required maxlength="600"
+              placeholder="e.g. what do we know about this target so far?"></textarea>
+    <label class="check" style="margin-top:8px">
+      <input type="checkbox" name="ack" required>
+      I confirm this engagement is authorized and all targets are within the
+      agreed scope (NFR7).
+    </label>
+    <p style="margin-top:10px"><button type="submit">Ask</button></p>
+  </form>
+</div>
+
+<div class="panel">
+  <h3>Cells &amp; Q&amp;A sessions</h3>
+  <table>
+    <tr><th>Cell</th><th>Engagement</th><th>Permitted data</th><th>Q&amp;A session</th></tr>
+    
+    <tr>
+      <td>#1 Demo Target Alpha-One</td>
+      <td>Engagement Alpha (DEMO)</td>
+      <td>OFF — allowlisted RES only</td>
+      <td>
+        —
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#2 Demo Target Bravo-One</td>
+      <td>Engagement Bravo (DEMO)</td>
+      <td>OFF — allowlisted RES only</td>
+      <td>
+        —
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#3 Layla Haddad (SIM)</td>
+      <td>Operation Lantern (SIM)</td>
+      <td>ON — findings enter the model context</td>
+      <td>
+        
+        <a class="btn secondary" href="pretexter-assistant-session-7.14.html" data-sim-href="/pretexter/assistant/session/7">open #7</a>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#4 Omar Rahimi (SIM)</td>
+      <td>Operation Lantern (SIM)</td>
+      <td>ON — findings enter the model context</td>
+      <td>
+        —
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#5 Sara Kanaan (SIM)</td>
+      <td>Operation Lantern (SIM)</td>
+      <td>ON — findings enter the model context</td>
+      <td>
+        —
+      </td>
+    </tr>
+    
+  </table>
+</div>
+
+
+</main>
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+$ maigret_run l.haddad@northwind-sim.example
+{
+ "query": "l.haddad@northwind-sim.example",
+ "count": 4,
+ "social_accounts": [
+  "forum-x: present",
+  "code-host: present"
+ ],
+ "nicknames": [
+  "lhaddad",
+  "layla.h"
+ ]
+}
+--- exit 0 ---

@@ -1,0 +1,11 @@
+$ holehe_run l.haddad@northwind-sim.example
+{
+ "query": "l.haddad@northwind-sim.example",
+ "count": 3,
+ "social_accounts": [
+  "platform-a: present",
+  "platform-b: present",
+  "photo-share: present"
+ ]
+}
+--- exit 0 ---

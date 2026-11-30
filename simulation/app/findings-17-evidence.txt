@@ -1,0 +1,10 @@
+$ opencorporates_lite Northwind Freight Co. (SIM)
+{
+ "query": "Northwind Freight Co. (SIM)",
+ "count": 2,
+ "aliases": [
+  "Northwind Freight Company (SIM)",
+  "NWF Logistics (SIM)"
+ ]
+}
+--- exit 0 ---

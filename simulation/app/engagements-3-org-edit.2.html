@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="2">
+<meta name="sim-key" content="/engagements/3/org/edit">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · edit organization · Operation Lantern (SIM)</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.2.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.2.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.2.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.1.html" data-sim-href="/exports">Exports</a>
+    
+    <a href="operations.2.html" data-sim-href="/operations">Operations</a>
+    <a href="users.1.html" data-sim-href="/users">Users</a>
+    <a href="settings.1.html" data-sim-href="/settings">Settings</a>
+    <a href="audit.2.html" data-sim-href="/audit">Audit</a>
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    lead.sim · Leader
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Edit target organization
+    (S3 — structured profile)</h2>
+  <p class="muted">
+    Engagement <a href="engagements-3.2.html" data-sim-href="/engagements/3">
+      Operation Lantern (SIM)</a>
+    · every field below maps to one registry key (<code>ORG_PROFILE_KEYS</code>)
+    · encrypted at rest · changes
+    audited as <code>org_update</code>. List fields take one entry per line.
+    <code>social_accounts</code> / <code>contacts</code> are JSON lists
+    (inherently structured). Empty fields are simply omitted.
+  </p>
+  <form method="post"
+        action="/engagements/3/org/edit">
+    <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+    <div class="row">
+      
+      <div>
+        <label for="name">name (required)</label>
+        <input type="text" name="name" id="name"
+               required
+               value="Northwind Freight Co. (SIM)">
+      </div>
+      
+      <div>
+        <label for="trade_name">trade_name</label>
+        <input type="text" name="trade_name" id="trade_name"
+               
+               value="">
+      </div>
+      
+      <div>
+        <label for="official_site">official_site</label>
+        <input type="text" name="official_site" id="official_site"
+               
+               value="">
+      </div>
+      
+    </div>
+    <div class="row">
+      
+      <div>
+        <label for="industry">industry</label>
+        <input type="text" name="industry" id="industry"
+               value="">
+      </div>
+      
+      <div>
+        <label for="company_size">company_size</label>
+        <input type="text" name="company_size" id="company_size"
+               value="">
+      </div>
+      
+      <div>
+        <label for="hq">hq</label>
+        <input type="text" name="hq" id="hq"
+               value="">
+      </div>
+      
+    </div>
+    <div class="row">
+      
+      <div>
+        <label for="country">country</label>
+        <input type="text" name="country" id="country"
+               value=""
+               placeholder="—">
+      </div>
+      
+      <div>
+        <label for="timezone">timezone</label>
+        <input type="text" name="timezone" id="timezone"
+               value=""
+               placeholder="e.g. Asia/Riyadh">
+      </div>
+      
+      <div>
+        <label for="data_classification">data_classification</label>
+        <input type="text" name="data_classification" id="data_classification"
+               value=""
+               placeholder="e.g. internal/confidential">
+      </div>
+      
+    </div>
+    <div class="row">
+      
+      <div>
+        <label for="roe_window">roe_window <span class="muted">(RoE / authorization validity window)</span></label>
+        <input type="text" name="roe_window" id="roe_window"
+               value=""
+               placeholder="e.g. 2026-11-01 → 2026-12-15, written auth AUTH-…">
+      </div>
+      
+      <div>
+        <label for="parent_company">parent_company <span class="muted">(RoE / authorization validity window)</span></label>
+        <input type="text" name="parent_company" id="parent_company"
+               value=""
+               placeholder="e.g. 2026-11-01 → 2026-12-15, written auth AUTH-…">
+      </div>
+      
+    </div>
+    <div class="row">
+      <div style="flex:2 1 300px">
+        <label for="address">address</label>
+        <input type="text" name="address" id="address"
+               value="">
+      </div>
+      <div style="flex:2 1 300px">
+        <label for="firewall">firewall <span class="muted">(identified vendor)</span></label>
+        <input type="text" name="firewall" id="firewall"
+               value="">
+      </div>
+    </div>
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="description">description</label>
+        <input type="text" name="description" id="description"
+               value="">
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="departments">departments <span class="muted">(one per line)</span></label>
+        <textarea name="departments" id="departments" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="sites">sites <span class="muted">(one per line)</span></label>
+        <textarea name="sites" id="sites" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="countries">countries <span class="muted">(one per line)</span></label>
+        <textarea name="countries" id="countries" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="phones">phones <span class="muted">(one per line)</span></label>
+        <textarea name="phones" id="phones" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="hosting_providers">hosting_providers <span class="muted">(one per line)</span></label>
+        <textarea name="hosting_providers" id="hosting_providers" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="job_portals">job_portals <span class="muted">(one per line)</span></label>
+        <textarea name="job_portals" id="job_portals" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="dns_summary">dns_summary <span class="muted">(one per line)</span></label>
+        <textarea name="dns_summary" id="dns_summary" rows="2"></textarea>
+      </div>
+    </div>
+    
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="social_accounts">social_accounts <span class="muted">(JSON list —
+          {"platform": …, "handle": …, "url": …}
+          )</span></label>
+        <textarea name="social_accounts" id="social_accounts" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div style="flex:1 1 100%">
+        <label for="contacts">contacts <span class="muted">(JSON list —
+          {"name": …, "role": …, "email": …, "phone": …})</span></label>
+        <textarea name="contacts" id="contacts" rows="2"></textarea>
+      </div>
+    </div>
+    
+    <p><button type="submit">Save changes</button>
+      <a class="btn secondary"
+         href="engagements-3.2.html" data-sim-href="/engagements/3">cancel</a></p>
+  </form>
+</div>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <input type="hidden" name="path" value="/engagements/3/org/edit">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

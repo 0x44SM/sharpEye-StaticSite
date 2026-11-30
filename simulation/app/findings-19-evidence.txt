@@ -1,0 +1,12 @@
+$ linkedin_viewer Northwind Freight Co. (SIM)
+{
+ "query": "Northwind Freight Co. (SIM)",
+ "count": 4,
+ "staff_rows": [
+  "IT Service Desk Lead \u00b7 northwind",
+  "Finance Officer \u00b7 northwind",
+  "HR Coordinator \u00b7 northwind",
+  "Network Engineer \u00b7 northwind"
+ ]
+}
+--- exit 0 ---

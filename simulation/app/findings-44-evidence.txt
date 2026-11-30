@@ -1,0 +1,9 @@
+$ ripestat northwind-sim.example
+{
+ "query": "northwind-sim.example",
+ "count": 1,
+ "hosting_records": [
+  "SIM-HOSTING-NET 203.0.113.0/24"
+ ]
+}
+--- exit 0 ---

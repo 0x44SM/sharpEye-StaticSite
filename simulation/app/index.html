@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="0">
+<meta name="sim-key" content="/login">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · login</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel auth">
+  <h2>Sign in</h2>
+  <p class="muted">Sessions are server-side tokens with a 30-minute sliding
+     expiry (NFR4). Leaders require a TOTP multi-factor code (NFR4); five
+     failed attempts lock the account for 15 minutes (NFR5).</p>
+  <form method="post" action="/login?next=">
+    <label for="username">Username</label>
+    <input type="text" name="username" id="username" required
+           value="" autocomplete="username">
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" required
+           autocomplete="current-password">
+    <label for="mfa_code">Multi-factor code <span class="muted">(required
+      for MFA-enabled accounts)</span></label>
+    <input type="text" name="mfa_code" id="mfa_code" inputmode="numeric"
+           >
+    <p style="margin-top:14px"><button type="submit">Sign in</button></p>
+  </form>
+</div>
+
+</main>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

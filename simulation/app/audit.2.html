@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="2">
+<meta name="sim-key" content="/audit">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · audit (FR13)</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.2.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.2.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.2.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.1.html" data-sim-href="/exports">Exports</a>
+    
+    <a href="operations.2.html" data-sim-href="/operations">Operations</a>
+    <a href="users.1.html" data-sim-href="/users">Users</a>
+    <a href="settings.1.html" data-sim-href="/settings">Settings</a>
+    <a href="audit.2.html" data-sim-href="/audit">Audit</a>
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    lead.sim · Leader
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Audit log (FR13 — Leader, read-only)</h2>
+  <p class="muted">
+    Immutable server-side trail: logins, OSINT runs, pretext generation,
+    exports, engagement lifecycle. The database freezes these rows with a
+    BEFORE UPDATE trigger and refuses DELETEs outright (v6) — this view can
+    filter, never edit. Actor “system” marks server-initiated actions (e.g.
+    the expired-backup retention sweep).
+  </p>
+  <form method="get" action="/audit">
+    <div class="row">
+      <div>
+        <label for="engagement_id">Engagement #</label>
+        <input type="text" name="engagement_id" id="engagement_id"
+               value="" placeholder="any">
+      </div>
+      <div>
+        <label for="user_id">User</label>
+        <select name="user_id" id="user_id">
+          <option value="">any</option>
+          
+          <option value="1" >
+            #1 lead.sim (Leader)
+          </option>
+          
+          <option value="2" >
+            #2 op.sim (Operator)
+          </option>
+          
+        </select>
+      </div>
+      <div>
+        <label for="action">Action</label>
+        <select name="action" id="action">
+          <option value="">any</option>
+          
+          <option >login_success</option>
+          
+          <option >login_failure</option>
+          
+          <option >user_create</option>
+          
+          <option >user_update</option>
+          
+          <option >user_deactivate</option>
+          
+          <option >credential_change</option>
+          
+          <option >key_rotate</option>
+          
+          <option >engagement_create</option>
+          
+          <option >engagement_close</option>
+          
+          <option >engagement_purge</option>
+          
+          <option >scope_update</option>
+          
+          <option >cell_create</option>
+          
+          <option >org_update</option>
+          
+          <option >osint_run</option>
+          
+          <option >res_persist</option>
+          
+          <option >pretext_generate</option>
+          
+          <option >pretext_qa</option>
+          
+          <option >pretext_finalize</option>
+          
+          <option >pretext_export</option>
+          
+          <option >operator_assign</option>
+          
+          <option >report_generate</option>
+          
+          <option >backup_create</option>
+          
+          <option >backup_sweep</option>
+          
+          <option >settings_update</option>
+          
+        </select>
+      </div>
+    </div>
+    <p style="margin-top:10px">
+      <button type="submit">Filter</button>
+      <a class="btn secondary" href="audit.2.html" data-sim-href="/audit">Clear</a>
+    </p>
+  </form>
+
+  <table>
+    <tr><th>#</th><th>Timestamp</th><th>User</th><th>Action</th>
+        <th>Engagement</th><th>Cell</th><th>Detail</th></tr>
+    
+    <tr>
+      <td>21</td>
+      <td>2026-11-30T14:32:39Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#3</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;name&#34;: &#34;Operation Lantern (SIM)&#34;, &#34;authorization_ref&#34;:...</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;authorization_ref&#34;: &#34;AUTH-SIM-2026-014 · signed engagement letter (fictional)&#34;,
+  &#34;cells&#34;: 3,
+  &#34;handlers&#34;: [
+    &#34;op.sim&#34;
+  ],
+  &#34;name&#34;: &#34;Operation Lantern (SIM)&#34;,
+  &#34;scope_assets&#34;: 4,
+  &#34;wizard&#34;: true
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>20</td>
+      <td>2026-11-30T14:32:39Z</td>
+      <td>lead.sim</td>
+      <td>operator_assign</td>
+      <td>#3</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;operator&#34;: &#34;op.sim&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;operator&#34;: &#34;op.sim&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>19</td>
+      <td>2026-11-30T14:32:39Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#3</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;scope_asset_added&#34;: &#34;info@northwind-sim.example&#34;,...</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;asset_type&#34;: &#34;email&#34;,
+  &#34;scope_asset_added&#34;: &#34;info@northwind-sim.example&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>18</td>
+      <td>2026-11-30T14:32:39Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#3</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;scope_asset_added&#34;: &#34;203.0.113.0/28&#34;, &#34;asset_type&#34;: &#34;cidr&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;asset_type&#34;: &#34;cidr&#34;,
+  &#34;scope_asset_added&#34;: &#34;203.0.113.0/28&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>17</td>
+      <td>2026-11-30T14:32:39Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#3</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;scope_asset_added&#34;:...</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;asset_type&#34;: &#34;url&#34;,
+  &#34;scope_asset_added&#34;: &#34;https://careers.northwind-sim.example&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>16</td>
+      <td>2026-11-30T14:32:39Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#3</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;scope_asset_added&#34;: &#34;northwind-sim.example&#34;,...</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;asset_type&#34;: &#34;domain&#34;,
+  &#34;scope_asset_added&#34;: &#34;northwind-sim.example&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>15</td>
+      <td>2026-11-30T14:32:39Z</td>
+      <td>lead.sim</td>
+      <td>org_update</td>
+      <td>#3</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;created&#34;: true, &#34;keys&#34;: [&#34;demo&#34;]}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;created&#34;: true,
+  &#34;keys&#34;: [
+    &#34;demo&#34;
+  ]
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>14</td>
+      <td>2026-11-30T14:32:37Z</td>
+      <td>lead.sim</td>
+      <td>login_success</td>
+      <td>—</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;username&#34;: &#34;lead.sim&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;username&#34;: &#34;lead.sim&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>13</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>op.sim</td>
+      <td>login_success</td>
+      <td>—</td>
+      <td>—</td>
+      <td>
+        —
+      </td>
+    </tr>
+    
+    <tr>
+      <td>12</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>op.sim</td>
+      <td>login_failure</td>
+      <td>—</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;username&#34;: &#34;op.sim&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;username&#34;: &#34;op.sim&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>11</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>op.sim</td>
+      <td>pretext_export</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;vector&#34;: &#34;Baiting&#34;, &#34;format&#34;: &#34;eml&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;format&#34;: &#34;eml&#34;,
+  &#34;vector&#34;: &#34;Baiting&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>10</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>op.sim</td>
+      <td>pretext_generate</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;count&#34;: 7}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;count&#34;: 7
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>9</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#1</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;scope_assets&#34;: 3}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;scope_assets&#34;: 3
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>8</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>op.sim</td>
+      <td>osint_run</td>
+      <td>#1</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;scope&#34;: &#34;org&#34;, &#34;records&#34;: 8}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;records&#34;: 8,
+  &#34;scope&#34;: &#34;org&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>7</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>op.sim</td>
+      <td>osint_run</td>
+      <td>#1</td>
+      <td>#1</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;tools&#34;: 4, &#34;records&#34;: 6}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;records&#34;: 6,
+  &#34;tools&#34;: 4
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>6</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>lead.sim</td>
+      <td>operator_assign</td>
+      <td>#2</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;operator&#34;: &#34;op.sim&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;operator&#34;: &#34;op.sim&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>5</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>lead.sim</td>
+      <td>operator_assign</td>
+      <td>#1</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;operator&#34;: &#34;op.sim&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;operator&#34;: &#34;op.sim&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>4</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#2</td>
+      <td>—</td>
+      <td>
+        —
+      </td>
+    </tr>
+    
+    <tr>
+      <td>3</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>lead.sim</td>
+      <td>engagement_create</td>
+      <td>#1</td>
+      <td>—</td>
+      <td>
+        —
+      </td>
+    </tr>
+    
+    <tr>
+      <td>2</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>lead.sim</td>
+      <td>user_create</td>
+      <td>—</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;username&#34;: &#34;op.sim&#34;, &#34;role&#34;: &#34;Operator&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;role&#34;: &#34;Operator&#34;,
+  &#34;username&#34;: &#34;op.sim&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>1</td>
+      <td>2026-11-30T14:32:35Z</td>
+      <td>lead.sim</td>
+      <td>user_create</td>
+      <td>—</td>
+      <td>—</td>
+      <td>
+        
+        <details><summary><code style="font-size:12px">{&#34;username&#34;: &#34;lead.sim&#34;, &#34;role&#34;: &#34;Leader&#34;}</code></summary>
+<pre class="codeblock" style="max-width:520px">{
+  &#34;role&#34;: &#34;Leader&#34;,
+  &#34;username&#34;: &#34;lead.sim&#34;
+}</pre></details>
+        
+      </td>
+    </tr>
+    
+  </table>
+  <p class="muted">
+    Showing 21 rows (newest first, page size 100 — keyset
+    pagination).
+    
+    
+  </p>
+</div>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <input type="hidden" name="path" value="/audit">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

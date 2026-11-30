@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="5">
+<meta name="sim-key" content="/engagements/3">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · Operation Lantern (SIM)</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.5.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.5.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.5.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.5.html" data-sim-href="/exports">Exports</a>
+    
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    op.sim · Operator
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Operation Lantern (SIM)
+      <span class="pill active">active</span>
+      
+      <span class="chip res muted" title="no RES yet — emit an organization run">RES —</span>
+      </h2>
+  <p class="muted">
+    Engagement #3 · authorization
+    <strong>AUTH-SIM-2026-014 · signed engagement letter (fictional)</strong> · Leader
+    lead.sim · created 2026-11-30T14:32:39Z
+  </p>
+
+  
+  <form method="post"
+        action="/engagements/3/osint/quick"
+        style="margin:10px 0">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+    <button type="submit">Launch OSint — organization profile</button>
+    <label class="check" style="display:inline-flex; margin-left:10px">
+      <input type="checkbox" name="quick"> quick run — skip full/slow/deep
+      tiers and site-bots (default: full)</label>
+    <span class="muted" style="display:inline-block; margin-left:8px">
+      one click: <code>agent.py profile</code> runs every declared seed
+      (company + scope assets) under the scope envelope with the LLM
+      analysis pass — the click acknowledges the NFR7 scope</span>
+  </form>
+  
+
+  <h3>Target cells (FR2)</h3>
+  <table>
+    <tr><th>Cell</th><th>Org</th><th>S</th><th>C</th><th>RES history</th></tr>
+    
+    <tr>
+      <td><a href="cells-3.5.html" data-sim-href="/cells/3">Layla Haddad (SIM)</a>
+        
+        <span class="chip res muted" title="no RES yet for this cell">RES —</span>
+        </td>
+      <td>Northwind Freight Co. (SIM)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+    
+    <tr>
+      <td><a href="cells-4.5.html" data-sim-href="/cells/4">Omar Rahimi (SIM)</a>
+        
+        <span class="chip res muted" title="no RES yet for this cell">RES —</span>
+        </td>
+      <td>Northwind Freight Co. (SIM)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+    
+    <tr>
+      <td><a href="cells-5.5.html" data-sim-href="/cells/5">Sara Kanaan (SIM)</a>
+        
+        <span class="chip res muted" title="no RES yet for this cell">RES —</span>
+        </td>
+      <td>Northwind Freight Co. (SIM)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+    
+  </table>
+
+  <p style="margin-top:12px">
+    <button type="button" id="cell_open">Add new cell</button>
+    <span class="muted" style="display:inline-block; margin-left:8px">
+      opens the cell form in a popout — the profile JSON is optional</span>
+  </p>
+</div>
+
+<div class="panel">
+  <h2>Authorized scope (NFR7)</h2>
+  <table>
+    <tr><th>Type</th><th>Value</th><th>Notes</th><th>Added by</th></tr>
+    
+    <tr><td>domain</td><td>northwind-sim.example</td>
+        <td>primary estate</td>
+        <td>lead.sim</td></tr>
+    
+    <tr><td>url</td><td>https://careers.northwind-sim.example</td>
+        <td>jobs portal</td>
+        <td>lead.sim</td></tr>
+    
+    <tr><td>cidr</td><td>203.0.113.0/28</td>
+        <td>TEST-NET-3 block</td>
+        <td>lead.sim</td></tr>
+    
+    <tr><td>email</td><td>info@northwind-sim.example</td>
+        <td>public contact</td>
+        <td>lead.sim</td></tr>
+    
+  </table>
+  
+</div>
+
+<div class="panel">
+  <h2>Assigned operators (FR11)</h2>
+  <table>
+    <tr><th>Handler</th><th>Granted by</th><th>Granted at</th></tr>
+    <tr><td>#1 lead.sim
+        <span class="pill active">owner</span></td>
+        <td>—</td><td>2026-11-30T14:32:39Z</td></tr>
+    
+    <tr><td>#2 op.sim</td>
+        <td>lead.sim</td>
+        <td>2026-11-30T14:32:39Z</td></tr>
+    
+  </table>
+  
+</div>
+
+<div class="panel">
+  <h2>Target organization (FR2 — Leader-managed)</h2>
+  
+  <table>
+    <tr><th>Name</th><td>Northwind Freight Co. (SIM)
+      </td></tr>
+    <tr><th>Industry / size</th><td>— · —</td></tr>
+    <tr><th>HQ / country</th><td>— · —
+      </td></tr>
+    <tr><th>Sites / countries</th><td>— · —</td></tr>
+    <tr><th>RoE window</th><td>—</td></tr>
+    <tr><th>Classification</th><td>—</td></tr>
+    <tr><th>Phones</th><td>—</td></tr>
+    <tr><th>Official site</th><td>—</td></tr>
+    <tr><th>Organization RES</th><td>
+      
+        <span class="muted">— no org score yet · emit an organization run
+        (it is scored automatically)</span>
+      </td></tr>
+  </table>
+  
+  
+  <p class="muted">No org-level findings yet — org runs emit under the
+    organization parent (see the org findings report).</p>
+  
+  
+</div>
+
+<div class="panel">
+  <h2>PreTexter &amp; assistant</h2>
+  <p class="muted">Draft, refine, finalize and export demo pretexts in the
+    mounted console — guards and the NFR7 acknowledgement run server-side.
+    The Q&amp;A assistant answers "what do we know" questions on the LOCAL
+    provider only; it sees collected findings only while permitted-data is ON.</p>
+  <a class="btn" href="pretexter.5.html" data-sim-href="/pretexter/">Open PreTexter console</a>
+  
+</div>
+
+
+
+
+<div class="modal-overlay" id="cell_modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true"
+       aria-labelledby="cell_modal_title">
+    <h2 id="cell_modal_title">Add new cell</h2>
+    <p class="muted">The cell belongs to this engagement's organization
+      (<strong>Northwind Freight Co. (SIM)</strong>).</p>
+    <form method="post"
+          action="/engagements/3/cells">
+      <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <div class="row">
+        <div>
+          <label for="target_name">Full name</label>
+          <input type="text" name="target_name" id="target_name" required
+                 maxlength="200">
+        </div>
+        <div>
+          <label for="cell_role">Role / job title</label>
+          <input type="text" name="role" id="cell_role" maxlength="200">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="cell_work_email">Work email</label>
+          <input type="email" name="work_email" id="cell_work_email"
+                 maxlength="200">
+        </div>
+        <div>
+          <label for="cell_personal_email">Personal email</label>
+          <input type="email" name="personal_email" id="cell_personal_email"
+                 maxlength="200">
+        </div>
+      </div>
+      <label for="cell_phones">Phones <span class="muted">(one per line)</span></label>
+      <textarea name="phones" id="cell_phones" rows="2"
+                placeholder="+966-…"></textarea>
+      <h3>Social accounts <span class="muted">(a profile URL or a handle —
+        both work)</span></h3>
+      <div class="row">
+        <div><label for="cell_instagram">Instagram</label>
+          <input type="text" name="instagram" id="cell_instagram"
+                 maxlength="200" placeholder="https://instagram.com/… or @handle"></div>
+        <div><label for="cell_x">X / Twitter</label>
+          <input type="text" name="x" id="cell_x" maxlength="200"
+                 placeholder="https://x.com/… or @handle"></div>
+      </div>
+      <div class="row">
+        <div><label for="cell_facebook">Facebook</label>
+          <input type="text" name="facebook" id="cell_facebook"
+                 maxlength="200"></div>
+        <div><label for="cell_linkedin">LinkedIn</label>
+          <input type="text" name="linkedin" id="cell_linkedin"
+                 maxlength="200"></div>
+      </div>
+      <div class="row">
+        <div><label for="cell_threads">Threads</label>
+          <input type="text" name="threads" id="cell_threads"
+                 maxlength="200"></div>
+        <div><label for="cell_social_other">Other
+          <span class="muted">(one per line)</span></label>
+          <textarea name="social_other" id="cell_social_other" rows="2"></textarea></div>
+      </div>
+      <label for="cell_profile">Extra profile JSON <span class="muted">(optional
+        — merged with the fields above)</span></label>
+      <textarea name="profile" id="cell_profile"
+                placeholder='{"username_pattern": "…", "interests": […]}'></textarea>
+      <p class="modal-actions">
+        <button type="button" class="secondary" id="cell_cancel">Cancel</button>
+        <button type="submit">Add cell</button>
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var modal = document.getElementById("cell_modal");
+    var open = document.getElementById("cell_open");
+    if (!modal || !open) return;
+    function show() {
+      modal.hidden = false;
+      var first = document.getElementById("target_name");
+      if (first) first.focus();
+    }
+    function hide() { modal.hidden = true; }
+    open.addEventListener("click", show);
+    document.getElementById("cell_cancel").addEventListener("click", hide);
+    modal.addEventListener("click", function (e) { if (e.target === modal) hide(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") hide();
+    });
+  })();
+</script>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <input type="hidden" name="path" value="/engagements/3">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="10">
+<meta name="sim-key" content="/pretexter/session/5">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · PreTexter</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye <span class="sub">PreTexter</span></h1>
+  
+  
+  <nav aria-label="primary">
+    <a href="home.5.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.9.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.5.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.5.html" data-sim-href="/exports">Exports</a>
+    
+  </nav>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    op.sim · Operator
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+</header>
+<main id="main">
+  
+  <div class="banner">
+    All content here is a <strong>demo training draft</strong> for an
+    explicitly authorized engagement. Exports are files only — nothing is ever sent.
+    Draft examples are fictional; the draft is grounded in the collected OSINT
+    data — the cell's and its organization's findings — only when the engagement's
+    <strong>permitted-data</strong> flag is ON (set by the Leader); with the flag
+    OFF only anonymized type/theme/RES signals are sent. The Q&amp;A assistant
+    reads findings under the same flag; with an external provider selected the
+    findings leave the machine, so the flag is the authorization.
+  </div>
+  
+    
+  
+  
+<p>
+  <a class="btn secondary" href="pretexter.9.html" data-sim-href="/pretexter/">← sessions</a>
+  <a class="btn secondary" href="pretexter-assistant.5.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+</p>
+
+
+<div class="panel" >
+  <h3>Conversation · session #5
+      </h3>
+  <p class="muted">
+    Channel <strong>email</strong> · selected craft
+    techniques
+    <strong>—</strong>
+    · craft reviewed (defensive phrasing only —
+    technique notes describe fictional patterns and warning signs, never
+    real targets)
+  </p>
+  
+    
+    
+    <details class="sysmsg">
+      <summary>system prompt
+        · 2026-11-30T14:32:52Z · en</summary>
+      <pre>[DEMO — PreTexter system prompt withheld in the digital twin. The real page shows the drafting rules the provider received.]</pre>
+    </details>
+    
+  
+    
+    
+    <details class="sysmsg">
+      <summary>training context (anonymized)
+        · 2026-11-30T14:32:52Z · en</summary>
+      <pre>Fictional awareness-training context (not a real target):
+[DEMO — drafting briefing withheld in the digital twin. The real page shows the RES factors and permitted findings the provider received for this cell.]</pre>
+    </details>
+    
+  
+    
+    <div class="turn ai" dir="auto">
+      <div class="bubble">
+        <div class="meta">ai · 2026-11-30T14:32:52Z · en</div>
+        [DEMO — draft body withheld in the digital twin. On the real platform the PreTexter writes the generated pretext here; every export carries the AUTHORIZED SECURITY DEMO banner and .invalid addresses.]
+      </div>
+    </div>
+    
+  
+</div>
+
+<div class="panel">
+  <form method="post"
+        action="/pretexter/session/5/refine">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+    
+    <label for="message">Refinement command</label>
+    <textarea name="message" id="message" required
+              placeholder="e.g. highlight the warning signs and safe response"></textarea>
+    <div class="row center">
+      <div>
+        <label for="provider">LLM provider</label>
+        <select name="provider" id="provider">
+          
+          <option selected>mock</option>
+          
+        </select>
+      </div>
+      <div>
+        <label class="check" style="margin-top:22px">
+          <input type="checkbox" name="ack" required>
+          authorized &amp; in scope (NFR7)
+        </label>
+      </div>
+      <div class="fit">
+        <button type="submit">Send refinement</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="panel">
+  <h3>Drafts for this cell</h3>
+  <table>
+    <tr>
+      <th>ID</th><th>Vector</th><th>Lang</th><th>Status</th>
+      <th>Suspicion</th><th>Subject</th><th>Actions</th>
+    </tr>
+    
+    <tr>
+      <td>#12</td>
+      <td>Quid Pro Quo</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Quid Pro Quo — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/12/finalize">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/12/score">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#11</td>
+      <td>Emotional Manipulation</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Emotional Manipulation — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/11/finalize">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/11/score">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#10</td>
+      <td>Honey Trap</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Honey Trap — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/10/finalize">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/10/score">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#9</td>
+      <td>Baiting</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Baiting — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/9/finalize">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/9/score">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+    <tr>
+      <td>#8</td>
+      <td>Impersonation</td>
+      <td>en</td>
+      <td>draft</td>
+      <td>—</td>
+      <td>[DEMO] Impersonation — subject withheld in the digital twin</td>
+      <td>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/8/finalize">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">finalize</button>
+        </form>
+        
+        <form class="inline" method="post"
+              action="/pretexter/pretext/8/score">
+    <input type="hidden" name="csrf_token" value="blR0i3ApgdvMsEsaSBpU629ujMf008Hc9mby2gV5k2s">
+          <button class="secondary" type="submit">score</button>
+        </form>
+        
+      </td>
+    </tr>
+    
+  </table>
+</div>
+
+</main>
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+</body>
+</html>

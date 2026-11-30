@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="sim-phase" content="1">
+<meta name="sim-key" content="/findings/9">
+<link rel="stylesheet" href="sim/sim.css">
+<script src="sim/manifest.js"></script>
+<script src="sim/sim.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SharpEye · finding #9</title>
+  <script>/* set the theme BEFORE first paint — see static/js/theme.js */
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sharpeye-theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    } catch (e) { /* localStorage blocked: keep the dark default */ }
+  </script>
+  <link rel="stylesheet"
+        href="static/css/sharpeye.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+<header class="topbar">
+  <h1 class="brand">SharpEye</h1>
+  
+  <nav aria-label="primary">
+    <a href="home.1.html" data-sim-href="/">Engagements</a>
+    <a href="pretexter.1.html" data-sim-href="/pretexter/">PreTexter</a>
+    <a href="pretexter-assistant.1.html" data-sim-href="/pretexter/assistant">Assistant Q&amp;A</a>
+    <a href="exports.1.html" data-sim-href="/exports">Exports</a>
+    
+    <a href="operations.1.html" data-sim-href="/operations">Operations</a>
+    <a href="users.1.html" data-sim-href="/users">Users</a>
+    <a href="settings.1.html" data-sim-href="/settings">Settings</a>
+    <a href="audit.1.html" data-sim-href="/audit">Audit</a>
+  </nav>
+  
+  <button class="secondary theme-toggle" type="button" data-theme-toggle
+          aria-pressed="false" title="Switch between the dark and light theme">
+    theme · <span data-theme-label>dark</span>
+  </button>
+  <span class="tag">authorized demo only</span>
+  
+  <span class="who">
+    lead.sim · Leader
+    <form class="inline" method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <button class="secondary" type="submit">log out</button>
+    </form>
+  </span>
+  
+</header>
+<main id="main">
+  <div class="banner">
+    SharpEye is an authorized red-team training environment. Everything here is
+    <strong>demo content</strong>: pretexts are drafts, exports are files
+    only, and nothing is ever sent to a target (§C.5 / §D.1.6).
+  </div>
+  
+    
+  
+  
+<div class="panel">
+  <h2>Finding #9 — ip_address
+    
+  </h2>
+  <p class="muted">
+    Parent: organization
+    <a href="engagements-1-findings.1.html" data-sim-href="/engagements/1/findings">
+      Demo Corp (Riyadh)</a>
+    · engagement
+    <a href="engagements-1.1.html" data-sim-href="/engagements/1">Engagement Alpha (DEMO)</a>
+    · collected 2026-11-30T14:32:35Z by <strong>theHarvester</strong>
+  </p>
+  
+  
+  
+  <p class="muted">
+    Kind: <strong>ip_address</strong>
+    · Platform: <strong>—</strong>
+    · Method: <strong>theHarvester</strong>
+    · Captured: <strong>2026-11-30T14:32:35Z</strong>
+  </p>
+  
+  
+  
+</div>
+
+
+
+<div class="panel">
+  <h3>Stored payload (parsed)</h3>
+  <pre class="codeblock">{
+  &#34;asn&#34;: &#34;AS65000-SIM&#34;,
+  &#34;host&#34;: &#34;mail.demo.example&#34;,
+  &#34;ip&#34;: &#34;203.0.113.10&#34;,
+  &#34;netblock&#34;: &#34;203.0.113.0/24&#34;
+}</pre>
+</div>
+
+</main>
+
+<div id="adock">
+  <button type="button" id="adock_btn" aria-controls="adock_panel"
+          aria-expanded="false" title="Assistant — ask anything or run a seed">
+    assistant
+  </button>
+  <section id="adock_panel" hidden aria-label="Assistant">
+    <header>
+      <strong>Assistant</strong>
+      <span class="muted" id="adock_where"></span>
+      <button type="button" class="secondary" id="adock_close"
+              aria-label="Close">×</button>
+    </header>
+    <div id="adock_log" role="log" aria-live="polite"></div>
+    <form id="adock_form">
+      <input type="hidden" name="csrf_token" value="kpbQy_xUFj1scX4OM2fSxTSI8vlbt5QBMkFklQA_-Wo">
+      <input type="hidden" name="path" value="/findings/9">
+      <label class="check"><input type="checkbox" name="ack">
+        scope acknowledged (NFR7)</label>
+      <label class="check"><input type="checkbox" name="quick">
+        quick run (otherwise full sweep)</label>
+      <div class="row">
+        <input type="text" name="question" id="adock_q" autocomplete="off"
+               placeholder="Ask me anything, or “check +9665…”">
+        <button type="submit">send</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="static/js/theme.js" defer></script>
+<script src="static/js/requirements.js" defer></script>
+<script src="static/js/assistant_dock.js" defer></script>
+</body>
+</html>
